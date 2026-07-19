@@ -1387,36 +1387,6 @@ if (window.location.hash) {
     tabBtn.classList.add('active');
   }
 }
-
-});
-
-  // Hide tab nav
-  const tabNav = clone.querySelector('.tab-nav');
-  if (tabNav) tabNav.style.display = 'none';
-
-  // Hide share bars
-  const shareBars = clone.querySelectorAll('[style*="background: #f8f5f0"]');
-  shareBars.forEach(bar => bar.style.display = 'none');
-
-  // Make the active tab visible
-  const activeTab = clone.querySelector('#' + tabId);
-  if (activeTab) {
-    activeTab.style.display = 'block';
-    activeTab.classList.add('active');
-  }
-
-  // Create blob and download
-  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
-  const blob = new Blob([html], { type: 'text/html' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'QBridge-Flyer-' + tabId + '.html';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
 </script>
 
 </body>
