@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QBridge Buyer Dashboard Guide | Panduan Buyer Dashboard</title>
+<style>
+  :root{--navy:#1b2733; --navy2:#2c3e50; --accent:#e67e22; --accent2:#d35400; --teal:#1abc9c; --blue:#3498db; --purple:#9b59b6; --red:#e74c3c; --bg:#f2f5f8; --card:#ffffff; --line:#e4e9ee; --text:#25313c; --muted:#6b7a86; --radius:16px;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.62;}
+  a{color:var(--accent);}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 80px;}
+  .lang-toggle{position:fixed;top:20px;right:20px;z-index:1000;display:flex;gap:0;background:var(--card);border-radius:30px;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden;border:1px solid var(--line);}
+  .lang-toggle button{border:none;background:transparent;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;color:var(--muted);}
+  .lang-toggle button.active{background:var(--navy2);color:#fff;}
+  .lang-toggle button:hover:not(.active){background:var(--bg);color:var(--text);}
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 62%,#3b5166 100%);color:#fff;padding:46px 20px 54px;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(230,126,34,.35),transparent 70%);}
+  .hero-inner{max-width:920px;margin:0 auto;position:relative;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:30px;font-size:12.5px;font-weight:600;letter-spacing:.3px;}
+  .eyebrow b{color:#ffb066;}
+  .hero h1{font-size:clamp(26px,4vw,36px);margin:18px 0 10px;font-weight:800;letter-spacing:-.3px;}
+  .hero p{max-width:640px;color:#cdd7e0;font-size:15.5px;margin:0;}
+  .hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:#a9b7c4;}
+  .hero .meta span{display:flex;align-items:center;gap:6px;}
+  .toc-card{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(20,30,45,.10);padding:20px 22px;margin-top:-30px;position:relative;z-index:3;}
+  .toc-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px;}
+  .toc-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .toc-list a{font-size:13px;font-weight:600;color:var(--navy2);background:#f0f3f6;border:1px solid var(--line);padding:7px 13px;border-radius:20px;text-decoration:none;transition:.15s;}
+  .toc-list a:hover{background:var(--navy2);color:#fff;border-color:var(--navy2);}
+  .controls{display:flex;gap:10px;margin-top:16px;}
+  .controls button{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--navy2);padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s;}
+  .controls button:hover{background:var(--navy2);color:#fff;border-color:var(--navy2);}
+  .section-lede{margin:38px 0 16px;}
+  .section-lede h2{font-size:20px;margin:0 0 4px;}
+  .section-lede p{color:var(--muted);font-size:14px;margin:0;}
+  details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,30,45,.04);overflow:hidden;scroll-margin-top:20px;}
+  details.acc[open]{box-shadow:0 12px 30px rgba(20,30,45,.09);}
+  details.acc>summary{cursor:pointer;list-style:none;padding:17px 20px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px;color:var(--navy2);}
+  details.acc>summary::-webkit-details-marker{display:none;}
+  .s-ico{font-size:19px;flex:0 0 auto;}
+  .s-title{flex:1;}
+  .s-badge{font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:4px 9px;border-radius:20px;flex:0 0 auto;}
+  .s-badge.wajib{background:#fdecea;color:#c0392b;}
+  .s-badge.opsional{background:#eef1f4;color:#7f8c8d;}
+  .s-badge.info{background:#e8f6f3;color:#16a085;}
+  .s-badge.demo{background:#fff4e0;color:#b9770e;}
+  .chev{flex:0 0 auto;color:var(--muted);transition:transform .25s ease;font-size:13px;}
+  details.acc[open] .chev{transform:rotate(180deg);}
+  .acc-body{padding:2px 22px 22px 51px;font-size:14.3px;color:var(--text);}
+  .acc-body p{margin:0 0 12px;}
+  .acc-body ul{margin:0 0 12px;padding-left:19px;}
+  .acc-body li{margin-bottom:6px;}
+  .acc-body h4{font-size:13.5px;margin:16px 0 8px;color:var(--navy2);}
+  details.sub{background:#f8fafb;border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden;}
+  details.sub>summary{cursor:pointer;list-style:none;padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:13.8px;color:var(--navy2);}
+  details.sub>summary::-webkit-details-marker{display:none;}
+  details.sub .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s;}
+  details.sub[open] .chev{transform:rotate(180deg);}
+  .sub-body{padding:0 16px 16px 40px;font-size:13.8px;}
+  .sub-body p{margin:0 0 10px;}
+  .sub-body ul{margin:0 0 10px;padding-left:18px;}
+  .sub-body li{margin-bottom:5px;}
+  .callout{border-radius:10px;padding:12px 14px;font-size:13.3px;margin:10px 0;border:1px solid transparent;}
+  .callout b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
+  .callout.tip{background:#eefaf6;border-color:#c9ecdf;color:#0e6b52;}
+  .callout.warn{background:#fff8e8;border-color:#f6e3ab;color:#8a5a05;}
+  .callout.note{background:#eef4fb;border-color:#cfe0f2;color:#245786;}
+  .callout.demo{background:#fdf1ec;border-color:#f4d3c4;color:#a34a1f;}
+  .pill-grid{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px;}
+  .pill{background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:20px;font-size:12.3px;color:var(--navy2);font-weight:600;}
+  .kv{display:grid;grid-template-columns:170px 1fr;gap:4px 14px;font-size:13.3px;margin:8px 0 14px;}
+  .kv dt{color:var(--muted);font-weight:600;}
+  .kv dd{margin:0;}
+  .badge-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px;}
+  .badge-legend span{display:flex;align-items:center;gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:50px;padding-top:22px;border-top:1px solid var(--line);}
+  [data-lang]{display:none;}
+  [data-lang].active{display:block;}
+  @media(max-width:600px){.acc-body{padding-left:20px;}.sub-body{padding-left:16px;}.kv{grid-template-columns:1fr;}.lang-toggle{top:10px;right:10px;}.lang-toggle button{padding:6px 12px;font-size:12px;}}
+</style>
+</head>
+<body>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" data-target="id">🇮🇩 ID</button>
+  <button class="lang-btn" data-target="en">🇬🇧 EN</button>
+</div>
+
+<!-- INDONESIAN VERSION -->
+<div data-lang="id" class="active">
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">☕ <b>QBridge</b> · Panduan Pengguna</span>
+    <h1>Buyer Dashboard</h1>
+    <p>Panduan lengkap untuk buyer / importer kopi yang menjelajahi, memfilter, dan mengevaluasi profil mill (processor) kopi Indonesia yang terdaftar di QBridge — lengkap dengan data traceability, kesejahteraan petani, dan kesiapan ekspor.</p>
+    <div class="meta">
+      <span>📄 Berkas rujukan: <code>buyer-dashboard.html</code></span>
+      <span>👤 Untuk peran: Buyer / Importer</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="toc-card">
+    <div class="toc-title">Lompat ke bagian</div>
+    <div class="toc-list" id="toc-id">
+      <a href="#tentang-id">Tentang halaman ini</a>
+      <a href="#navigasi-id">Navigasi &amp; akun</a>
+      <a href="#filter-id">Filter pencarian</a>
+      <a href="#kartu-id">Kartu mill</a>
+      <a href="#detail-id">Panel detail mill</a>
+      <a href="#aksi-id">Aksi cepat</a>
+      <a href="#akun-id">Profil &amp; lisensi</a>
+      <a href="#backup-id">Backup data</a>
+      <a href="#tips-id">Tips penting</a>
+    </div>
+    <div class="controls">
+      <button onclick="expandAll('id')" type="button">⬇️ Buka semua bagian</button>
+      <button onclick="collapseAll('id')" type="button">⬆️ Tutup semua bagian</button>
+    </div>
+  </div>
+
+  <div class="section-lede" id="tentang-id">
+    <h2>🧭 Mulai di sini</h2>
+    <p>Ringkasan singkat sebelum menjelajahi tiap fitur.</p>
+  </div>
+
+  <details class="acc" open>
+    <summary><span class="s-ico">🧭</span><span class="s-title">Tentang Buyer Dashboard</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Buyer Dashboard adalah etalase utama QBridge untuk buyer/importer kopi internasional. Di sini Anda bisa menelusuri daftar <b>mill (fasilitas processor kopi)</b> di seluruh Indonesia yang datanya sudah diinput oleh pemilik mill dan sedang atau sudah diperiksa oleh tim Validator QBridge.</p>
+      <p>Setiap mill yang tampil membawa empat lapis informasi utama:</p>
+      <ul>
+        <li><b>Identitas &amp; fasilitas</b> — legalitas, kapasitas, sumber cherry.</li>
+        <li><b>Kualitas &amp; traceability</b> — skor cupping SCA, data fisik, lot code.</li>
+        <li><b>Kesejahteraan petani (Farmer Welfare)</b> — transparansi harga, kecepatan pembayaran, hubungan dengan petani.</li>
+        <li><b>Kesiapan ekspor</b> — status Phytosanitary, ICO Certificate of Origin, dan PEB (izin ekspor).</li>
+      </ul>
+      <div class="callout note"><b>Perlu diketahui</b>Data yang tampil bersifat live dari penyimpanan lokal browser (localStorage). Jika daftar mill kosong atau berbeda dari yang Anda harapkan, kemungkinan belum ada data yang di-import/disinkron di perangkat yang sedang Anda pakai — lihat bagian <a href="#backup-id">Backup Data</a>.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="navigasi-id">
+    <h2>🧭 Navigasi &amp; Akun</h2>
+    <p>Apa saja yang ada di bar navigasi paling atas.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📌</span><span class="s-title">Navbar (bar navigasi atas)</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <div class="kv">
+        <dt>Verified Mills</dt><dd>Halaman yang sedang Anda buka — daftar mill terverifikasi/dalam proses verifikasi.</dd>
+        <dt>Validator Dashboard</dt><dd>Membuka dashboard tim Validator QBridge, agar buyer dapat melihat transparansi proses verifikasi.</dd>
+        <dt>Register New Mill</dt><dd>Membuka Formulir Profil Processor (<code>processor.html</code>) — berguna jika Anda ingin membantu mill mitra Anda mendaftar ke QBridge.</dd>
+        <dt>👤 Account</dt><dd>Membuka modal <b>Buyer Account Profile</b> untuk mengisi data perusahaan dan lisensi impor Anda. Lihat bagian <a href="#akun-id">Profil &amp; Lisensi</a>.</dd>
+      </div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="filter-id">
+    <h2>🔍 Filter Pencarian Mill</h2>
+    <p>Panel di sisi kiri untuk mempersempit daftar mill sesuai kebutuhan sourcing Anda.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🎚️</span><span class="s-title">Cara kerja panel filter</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Filter dibangun <b>otomatis dari data yang tersedia</b> — pilihan yang muncul hanya yang benar-benar dimiliki oleh mill dalam daftar (misalnya, region yang tidak ada mill-nya tidak akan tampil sebagai opsi).</p>
+      <div class="callout tip"><b>Logika kombinasi</b>Mencentang lebih dari satu pilihan di <i>kategori yang sama</i> (misalnya dua Region) akan menampilkan mill yang cocok dengan <u>salah satu</u> dari keduanya. Mencentang pilihan di <i>kategori berbeda</i> (misalnya Region + Process) akan mempersempit hasil karena mill harus cocok dengan <u>semua</u> kategori sekaligus.</div>
+      <h4>Delapan jenis filter yang tersedia:</h4>
+      <div class="pill-grid">
+        <span class="pill">Region</span><span class="pill">Process</span><span class="pill">Certification</span>
+        <span class="pill">Cupping Score</span><span class="pill">Volume Capacity</span><span class="pill">Verification Level</span>
+        <span class="pill">Farmer Welfare Score</span><span class="pill">Export Ready</span>
+      </div>
+      <ul>
+        <li><b>Region</b> — wilayah asal kopi (mis. Aceh (Gayo Highlands), Toraja, Kintamani, dst).</li>
+        <li><b>Process</b> — metode pengolahan yang dijalankan mill: Washed, Natural, Honey, Wet Hulled, Wine, dan lainnya.</li>
+        <li><b>Certification</b> — sertifikasi yang dimiliki mill (Organic, Fairtrade, Rainforest Alliance, dsb.), diambil dari data yang mereka isi.</li>
+        <li><b>Cupping Score</b> — geser slider untuk menampilkan mill dengan skor SCA di atas ambang tertentu (75–100). Slider tidak membatasi apa pun sampai Anda menggesernya dari posisi default.</li>
+        <li><b>Volume Capacity</b> — rentang kapasitas produksi tahunan dalam ton (0–5, 5–20, 20–50, 50–100, 100+ MT), disesuaikan otomatis dengan rentang data yang ada.</li>
+        <li><b>Verification Level</b> — tahap verifikasi mill: Pending, Document Verified, Core Check, Physical Verified, Quality Verified, hingga QBridge Verified.</li>
+        <li><b>Farmer Welfare Score</b> — ambang skor kesejahteraan petani (50+, 60+, 70+, 80+, 90+).</li>
+        <li><b>Export Ready</b> — kelengkapan dokumen ekspor: Phytosanitary Certificate (valid), ICO Certificate (terverifikasi), PEB/izin ekspor (aktif). Mencentang lebih dari satu berarti mill harus memenuhi <u>semua</u> yang dicentang.</li>
+      </ul>
+      <p>Hasil filter langsung memperbarui jumlah mill di judul <i>"Verified Mills"</i> dan daftar kartu di bawahnya. Gunakan dropdown <b>Sort</b> di kanan atas daftar untuk mengurutkan hasil: <i>QBridge Verified First</i>, <i>Highest Cupping Score</i>, atau <i>Highest Welfare Score</i>.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="kartu-id">
+    <h2>🗂️ Kartu Mill</h2>
+    <p>Ringkasan tiap mill sebelum Anda membuka profil lengkapnya.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🪪</span><span class="s-title">Membaca informasi di kartu mill</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Setiap kartu menampilkan ringkasan cepat sebelum Anda membuka profil lengkap:</p>
+      <ul>
+        <li><b>Badge status</b> di pojok kiri atas (mis. <i>QBridge Verified</i>, <i>Physical Verified</i>, <i>Pending Verification</i>) menunjukkan tahap verifikasi terkini.</li>
+        <li><b>Tiga ikon kecil</b> (📄 dokumen, 🔧 fisik, ☕ kualitas) — berwarna jika tahap tersebut sudah lulus, abu-abu jika belum.</li>
+        <li><b>Nama mill &amp; region</b>, diikuti subjudul: jenis kopi, metode proses, ketinggian (elevation), jumlah petani mitra, dan kapasitas tahunan.</li>
+        <li><b>Baris metrik</b> berisi lima badge angka: skor cupping SCA, skor Farmer Welfare, dan status tiga dokumen ekspor (Phytosanitary, ICO, PEB).</li>
+      </ul>
+      <p>Ada dua tombol aksi di setiap kartu:</p>
+      <ul>
+        <li><b>View Profile</b> — membuka panel detail lengkap di bagian bawah halaman (lihat <a href="#detail-id">Panel Detail Mill</a>).</li>
+        <li><b>Request Sample</b> — <i>saat ini masih berupa placeholder</i> (menampilkan pesan "coming soon"); belum terhubung ke proses permintaan sample yang sesungguhnya.</li>
+      </ul>
+      <div class="callout demo"><b>Fitur dalam pengembangan</b>Tombol <i>Request Sample</i> belum aktif secara fungsional. Untuk meminta sample kopi, gunakan kontak yang tersedia di tab <b>Buyer Tools</b> pada panel detail, atau hubungi tim QBridge secara langsung.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="detail-id">
+    <h2>📁 Panel Detail Mill</h2>
+    <p>Setelah klik <b>View Profile</b>, panel di bawah daftar akan terisi dengan 8 tab berikut. Klik tiap tab di bawah untuk melihat penjelasannya.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📁</span><span class="s-title">Isi 8 Tab Panel Detail</span><span class="s-badge info">8 Tab</span><span class="chev">▾</span></summary>
+    <div class="acc-body" style="padding-left:22px;">
+      <p>Tab pertama yang terbuka otomatis adalah <b>Overview</b>. Klik nama tab di bagian atas panel untuk berpindah.</p>
+
+      <details class="sub">
+        <summary>1️⃣ Overview<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Ringkasan identitas dan legalitas mill dalam empat kartu:</p>
+          <ul>
+            <li><b>Mill Identity</b> — badan hukum, NIB, NPWP, tahun berdiri, kontak.</li>
+            <li><b>Facility Specifications</b> — tipe fasilitas, kapasitas, jumlah drying bed, peralatan, gudang.</li>
+            <li><b>Farm Source Profile</b> — jumlah petani mitra, total luas lahan, varietas, ketinggian, musim panen.</li>
+            <li><b>Certifications</b> — daftar sertifikasi beserta detailnya.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>2️⃣ 🌱 Processor Profile<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Tampilan galeri foto profil mill (foto utama besar + thumbnail) beserta narasi profil yang lebih personal — cocok untuk perkenalan awal sebelum bernegosiasi lebih lanjut. Foto dimuat otomatis dari penyimpanan cloud beberapa saat setelah tab dibuka.</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>3️⃣ Quality &amp; Trace<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Data mutu dan ketertelusuran kopi:</p>
+          <ul>
+            <li><b>Cupping Scores (SCA)</b> — skor 3 tahun panen terakhir beserta tren konsistensinya.</li>
+            <li><b>Physical Quality Data</b> — moisture, screen size, jumlah defect, density, water activity.</li>
+            <li><b>Traceability</b> — format lot code dan alur chain of custody dari kebun hingga siap ekspor.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>4️⃣ Farmer Welfare<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Menampilkan skor kesejahteraan petani (0–100) beserta komponen pembentuknya: transparansi harga, kecepatan pembayaran, tunjangan/THR, kepatuhan kontrak, dan hasil survei kepuasan petani (bila sudah dilakukan oleh Validator). Jika survei belum dilakukan, panel akan menampilkan catatan bahwa data tersebut akan diisi oleh tim Validator.</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>5️⃣ Export Readiness<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Status tiga dokumen wajib ekspor kopi asal Indonesia, masing-masing dengan status, nomor dokumen, dan tanggal berlaku:</p>
+          <ul>
+            <li><b>🌿 Phytosanitary Certificate</b> — dari Badan Karantina Indonesia (Barantan/IQFAST).</li>
+            <li><b>📄 ICO Certificate of Origin</b> — dari Kementerian Perdagangan RI.</li>
+            <li><b>📋 Export Permit (PEB)</b> — dari Bea Cukai Indonesia.</li>
+          </ul>
+          <div class="callout note"><b>Catatan penting</b>Dokumen di atas adalah kewajiban pihak Indonesia (mill/eksportir). Buyer di negara tujuan (mis. AS) tetap memiliki kewajiban dokumen sendiri — lihat tab <b>Buyer Tools</b>.</div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>6️⃣ Buyer Tools<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Kumpulan data dan kalkulator yang membantu proses impor Anda:</p>
+          <ul>
+            <li><b>FSVP Data Support</b> — data pendukung untuk menyusun program FSVP (Foreign Supplier Verification Program) milik buyer AS: hazard analysis, verifikasi supplier, tindakan korektif, tanggal registrasi fasilitas FDA.</li>
+            <li><b>Prior Notice Data Pack</b> — data siap pakai untuk pengajuan FDA Prior Notice (PNSI): manufacturer, grower, lot code, nomor registrasi FDA, kuantitas, kode HTS.</li>
+            <li><b>Landed Cost Calculator</b> — rincian biaya sampai ke pelabuhan AS per lb: harga FOB, ocean freight, insurance, customs duty, MPF, HMF, brokerage, hingga total landed cost.</li>
+            <li><b>Trade Finance &amp; Payment Protection</b> — opsi escrow, cicilan pembayaran, letter of credit, dan hedging mata uang yang ditawarkan mill.</li>
+            <li><b>Sample Logistics &amp; Cupping Feedback</b> — linimasa status pengiriman sample dari Indonesia ke roastery Anda.</li>
+          </ul>
+          <div class="callout demo"><b>Fitur dalam pengembangan</b>Tombol unduh data pack (FSVP/Prior Notice), tombol permintaan trade finance, serta kolom catatan cupping ("Add Score/Notes/Decision") saat ini masih berupa tampilan contoh dan belum tersambung ke proses nyata.</div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>7️⃣ Origin Story<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Narasi asal-usul mill yang dihasilkan otomatis dari data terverifikasi — berguna untuk materi marketing/label produk Anda. Tersedia pilihan format Short/Medium/Long dan unduhan foto resolusi tinggi (saat ini masih tombol contoh, belum berfungsi penuh).</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>8️⃣ ✅ Verification<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Tab paling penting untuk menilai kredibilitas mill — menampilkan hasil kerja <b>tiga jenis Validator QBridge</b> secara transparan:</p>
+          <ul>
+            <li><b>📄 Validator Dokumen</b> — memeriksa legalitas (NIB, NPWP, akta, izin usaha) dan dokumen ekspor.</li>
+            <li><b>🔧 Validator Fisik &amp; Proses</b> — memeriksa gudang, peralatan, SOP processing, dan penyimpanan secara langsung.</li>
+            <li><b>☕ Validator Quality</b> — melakukan cupping independen dan memberi skor SCA breakdown (aroma, flavor, aftertaste, acidity, body, balance, dst).</li>
+          </ul>
+          <p>Setiap kartu menunjukkan nama validator, nomor sertifikat, metode pemeriksaan, tanggal, hasil (Lulus / Lulus dengan Catatan / Tidak Lulus / Belum), serta catatan tambahan. Untuk hasil yang lulus, akan muncul detail pemeriksaan lebih rinci (checklist dokumen, checklist fisik, atau breakdown skor cupping per sample).</p>
+          <p>Status keseluruhan mill (banner di atas) baru berubah menjadi <b>QBridge Verified</b> setelah ketiga jenis validasi tersebut lulus. Untuk memahami alur ini lebih dalam, lihat panduan <i>Validator Dashboard</i>.</p>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+  <div class="section-lede" id="aksi-id">
+    <h2>⚡ Aksi Cepat</h2>
+    <p>Tombol di bagian paling bawah panel detail mill.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">⚡</span><span class="s-title">Tombol aksi di bawah panel detail</span><span class="s-badge demo">Sebagian demo</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Di bawah kedelapan tab, tersedia lima tombol cepat: <i>Download Full Profile (PDF)</i>, <i>Contact Mill (English)</i>, <i>Request Shipping Quote</i>, <i>Add to Shortlist</i>, dan <i>Schedule Video Call</i>.</p>
+      <div class="callout demo"><b>Fitur dalam pengembangan</b>Kelima tombol ini saat ini bersifat visual/placeholder dan belum terhubung ke fungsi nyata. Untuk kontak langsung, gunakan data kontak person penanggung jawab pada tab <b>Overview</b>, atau tautan <i>"Buka Halaman Processor Profile (Full View)"</i> yang tersedia di form Processor untuk melihat profil lengkap mill di halaman terpisah.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="akun-id">
+    <h2>👤 Profil Akun &amp; Lisensi Import</h2>
+    <p>Mengisi data perusahaan Anda sebagai buyer.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">👤</span><span class="s-title">Buyer Account Profile</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Buka lewat tautan <b>👤 Account</b> di navbar. Modal ini terdiri dari dua bagian:</p>
+      <h4>Data Perusahaan</h4>
+      <div class="kv">
+        <dt>Company/Organization</dt><dd>Nama perusahaan pembeli.</dd>
+        <dt>Contact Person</dt><dd>Nama penanggung jawab pembelian.</dd>
+        <dt>Email &amp; Phone</dt><dd>Kontak yang dapat dihubungi mill/QBridge.</dd>
+        <dt>Country</dt><dd>Negara tujuan impor.</dd>
+        <dt>Full Address</dt><dd>Alamat penagihan/pengiriman.</dd>
+      </div>
+      <h4>✅ Import Licenses &amp; Regulatory Compliance</h4>
+      <p>Centang seluruh izin impor dan keanggotaan yang dimiliki perusahaan Anda — informasi ini membantu QBridge dan mill menyesuaikan dokumen yang perlu disiapkan. Pilihan yang tersedia meliputi antara lain FDA FSVP, FDA Registration, EUDR, EU/USDA/JAS Organic Import, Fair Trade &amp; Rainforest Alliance license, Canada SFCR, UK Retained EU Law, AU Biosecurity, Licensed Importer/Customs Broker, ICO/SCA Member, hingga Carbon Neutral dan B Corp Certified.</p>
+      <p>Klik <b>💾 Save Profile</b> untuk menyimpan. Data tersimpan di browser yang sedang Anda gunakan (localStorage), sehingga akan otomatis terisi kembali saat Anda membuka modal ini di kemudian hari — pada perangkat/browser yang sama.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="backup-id">
+    <h2>💾 Backup &amp; Sinkronisasi Data</h2>
+    <p>Mengapa daftar mill bisa berbeda antar perangkat, dan cara memindahkannya.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💾</span><span class="s-title">Export &amp; Import Data (JSON)</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Karena data mill disimpan secara lokal di browser (localStorage), memindahkan data antar perangkat atau berbagi cadangan dilakukan lewat file JSON:</p>
+      <ul>
+        <li><b>💾 Export</b> — mengunduh seluruh data mill yang tampil saat ini sebagai file <code>qbridge_data_&lt;tanggal&gt;.json</code>.</li>
+        <li><b>📁 Import</b> — memuat kembali file JSON tersebut, menggantikan data mill yang ada di browser Anda saat ini.</li>
+      </ul>
+      <div class="callout warn"><b>Perhatian</b>Meng-import file JSON akan menimpa data mill yang sedang tersimpan di browser Anda. Pastikan file yang di-import benar dan terbaru sebelum melanjutkan.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="tips-id">
+    <h2>💡 Tips &amp; Hal Penting</h2>
+    <p>Beberapa catatan agar pengalaman menjelajah lebih lancar.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💡</span><span class="s-title">Ringkasan tips penggunaan</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <ul>
+        <li>Mulai dengan filter <b>Verification Level → QBridge Verified</b> jika Anda memprioritaskan mill yang sudah lolos ketiga tahap validasi.</li>
+        <li>Gunakan tab <b>Verification</b> untuk mengecek kredibilitas data sebelum menghubungi mill — jangan hanya mengandalkan badge status di kartu.</li>
+        <li>Skor <b>Farmer Welfare</b> yang tampil di kartu adalah hasil hitung sementara berdasarkan data yang diisi processor; skor final/independen ada di sub-bagian verifikasi welfare pada tab <b>Verification</b> setelah diperiksa Validator Fisik.</li>
+        <li>Jika daftar mill kosong, halaman akan menyarankan untuk menambahkan data lewat <a href="processor.html">Processor Form</a> — ini normal terjadi bila belum ada data ter-import di perangkat Anda.</li>
+        <li>Beberapa tombol (Request Sample, Download PDF, Contact Mill, dsb.) masih berupa contoh tampilan (placeholder) yang akan diaktifkan di rilis berikutnya — sudah ditandai pada bagian terkait di atas.</li>
+      </ul>
+      <div class="badge-legend">
+        <span><span class="dot" style="background:#c0392b"></span>Wajib diperhatikan</span>
+        <span><span class="dot" style="background:#16a085"></span>Sudah aktif digunakan</span>
+        <span><span class="dot" style="background:#b9770e"></span>Masih tampilan/placeholder</span>
+      </div>
+    </div>
+  </details>
+
+  <footer>Panduan ini disusun berdasarkan struktur &amp; kode <code>buyer-dashboard.html</code> QBridge — Verified Producer Registry for Indonesian Coffee.</footer>
+</div>
+
+</div>
+
+<!-- ENGLISH VERSION -->
+<div data-lang="en">
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">☕ <b>QBridge</b> · User Guide</span>
+    <h1>Buyer Dashboard</h1>
+    <p>Complete guide for coffee buyers / importers exploring, filtering, and evaluating Indonesian coffee mill (processor) profiles registered on QBridge — complete with traceability data, farmer welfare, and export readiness.</p>
+    <div class="meta">
+      <span>📄 Reference file: <code>buyer-dashboard.html</code></span>
+      <span>👤 For role: Buyer / Importer</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="toc-card">
+    <div class="toc-title">Jump to section</div>
+    <div class="toc-list" id="toc-en">
+      <a href="#tentang-en">About this page</a>
+      <a href="#navigasi-en">Navigation &amp; account</a>
+      <a href="#filter-en">Search filters</a>
+      <a href="#kartu-en">Mill cards</a>
+      <a href="#detail-en">Mill detail panel</a>
+      <a href="#aksi-en">Quick actions</a>
+      <a href="#akun-en">Profile &amp; licenses</a>
+      <a href="#backup-en">Data backup</a>
+      <a href="#tips-en">Important tips</a>
+    </div>
+    <div class="controls">
+      <button onclick="expandAll('en')" type="button">⬇️ Expand all sections</button>
+      <button onclick="collapseAll('en')" type="button">⬆️ Collapse all sections</button>
+    </div>
+  </div>
+
+  <div class="section-lede" id="tentang-en">
+    <h2>🧭 Start here</h2>
+    <p>Brief summary before exploring each feature.</p>
+  </div>
+
+  <details class="acc" open>
+    <summary><span class="s-ico">🧭</span><span class="s-title">About Buyer Dashboard</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Buyer Dashboard is QBridge's main showcase for international coffee buyers/importers. Here you can browse a list of <b>mills (coffee processing facilities)</b> across Indonesia whose data has been entered by the owners and is being or has been inspected by the QBridge Validator team.</p>
+      <p>Each displayed mill carries four main layers of information:</p>
+      <ul>
+        <li><b>Identity &amp; facilities</b> — legality, capacity, cherry source.</li>
+        <li><b>Quality &amp; traceability</b> — SCA cupping score, physical data, lot code.</li>
+        <li><b>Farmer welfare</b> — price transparency, payment speed, relationship with farmers.</li>
+        <li><b>Export readiness</b> — Phytosanitary status, ICO Certificate of Origin, and PEB (export permit).</li>
+      </ul>
+      <div class="callout note"><b>Please note</b>Displayed data is live from browser local storage (localStorage). If the mill list is empty or different from what you expect, there may not yet be imported/synchronized data on the device you are using — see the <a href="#backup-en">Data Backup</a> section.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="navigasi-en">
+    <h2>🧭 Navigation &amp; Account</h2>
+    <p>What's in the top navigation bar.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📌</span><span class="s-title">Navbar (top navigation bar)</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <div class="kv">
+        <dt>Verified Mills</dt><dd>The page you are currently viewing — list of verified mills/mills in verification process.</dd>
+        <dt>Validator Dashboard</dt><dd>Opens the QBridge Validator team dashboard, so buyers can see verification process transparency.</dd>
+        <dt>Register New Mill</dt><dd>Opens the Processor Profile Form (<code>processor.html</code>) — useful if you want to help your partner mill register with QBridge.</dd>
+        <dt>👤 Account</dt><dd>Opens the <b>Buyer Account Profile</b> modal to fill in your company data and import licenses. See the <a href="#akun-en">Profile &amp; Licenses</a> section.</dd>
+      </div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="filter-en">
+    <h2>🔍 Mill Search Filters</h2>
+    <p>Left panel to narrow down the mill list according to your sourcing needs.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🎚️</span><span class="s-title">How the filter panel works</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Filters are built <b>automatically from available data</b> — only options that are actually owned by mills in the list will appear (for example, regions without any mills will not appear as options).</p>
+      <div class="callout tip"><b>Combination logic</b>Checking more than one option in the <i>same category</i> (e.g., two Regions) will display mills that match <u>either one</u>. Checking options in <i>different categories</i> (e.g., Region + Process) will narrow results because the mill must match <u>all</u> categories simultaneously.</div>
+      <h4>Eight types of filters available:</h4>
+      <div class="pill-grid">
+        <span class="pill">Region</span><span class="pill">Process</span><span class="pill">Certification</span>
+        <span class="pill">Cupping Score</span><span class="pill">Volume Capacity</span><span class="pill">Verification Level</span>
+        <span class="pill">Farmer Welfare Score</span><span class="pill">Export Ready</span>
+      </div>
+      <ul>
+        <li><b>Region</b> — coffee origin region (e.g., Aceh (Gayo Highlands), Toraja, Kintamani, etc.).</li>
+        <li><b>Process</b> — processing method implemented by the mill: Washed, Natural, Honey, Wet Hulled, Wine, and others.</li>
+        <li><b>Certification</b> — certifications held by the mill (Organic, Fairtrade, Rainforest Alliance, etc.), taken from data they entered.</li>
+        <li><b>Cupping Score</b> — slide the slider to display mills with SCA scores above a certain threshold (75–100). The slider doesn't restrict anything until you move it from the default position.</li>
+        <li><b>Volume Capacity</b> — annual production capacity range in tons (0–5, 5–20, 20–50, 50–100, 100+ MT), automatically adjusted to the data range available.</li>
+        <li><b>Verification Level</b> — mill verification stage: Pending, Document Verified, Core Check, Physical Verified, Quality Verified, up to QBridge Verified.</li>
+        <li><b>Farmer Welfare Score</b> — farmer welfare score threshold (50+, 60+, 70+, 80+, 90+).</li>
+        <li><b>Export Ready</b> — export document completeness: Phytosanitary Certificate (valid), ICO Certificate (verified), PEB/export permit (active). Checking more than one means the mill must meet <u>all</u> checked items.</li>
+      </ul>
+      <p>Filter results immediately update the mill count in the <i>"Verified Mills"</i> title and the card list below. Use the <b>Sort</b> dropdown at the top right of the list to sort results: <i>QBridge Verified First</i>, <i>Highest Cupping Score</i>, or <i>Highest Welfare Score</i>.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="kartu-en">
+    <h2>🗂️ Mill Cards</h2>
+    <p>Summary of each mill before you open its full profile.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🪪</span><span class="s-title">Reading information on mill cards</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Each card displays a quick summary before you open the full profile:</p>
+      <ul>
+        <li><b>Status badge</b> at the top left (e.g., <i>QBridge Verified</i>, <i>Physical Verified</i>, <i>Pending Verification</i>) shows the latest verification stage.</li>
+        <li><b>Three small icons</b> (📄 documents, 🔧 physical, ☕ quality) — colored if that stage has passed, gray if not yet.</li>
+        <li><b>Mill name &amp; region</b>, followed by subtitle: coffee type, process method, elevation, number of farmer partners, and annual capacity.</li>
+        <li><b>Metric row</b> containing five number badges: SCA cupping score, Farmer Welfare score, and status of three export documents (Phytosanitary, ICO, PEB).</li>
+      </ul>
+      <p>There are two action buttons on each card:</p>
+      <ul>
+        <li><b>View Profile</b> — opens the complete detail panel at the bottom of the page (see <a href="#detail-en">Mill Detail Panel</a>).</li>
+        <li><b>Request Sample</b> — <i>currently a placeholder</i> (displays "coming soon" message); not yet connected to the actual sample request process.</li>
+      </ul>
+      <div class="callout demo"><b>Feature in development</b>The <i>Request Sample</i> button is not yet functionally active. To request coffee samples, use the contacts available on the <b>Buyer Tools</b> tab in the detail panel, or contact the QBridge team directly.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="detail-en">
+    <h2>📁 Mill Detail Panel</h2>
+    <p>After clicking <b>View Profile</b>, the panel below the list will be filled with the following 8 tabs. Click each tab below to see its explanation.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📁</span><span class="s-title">8 Tab Panel Detail Contents</span><span class="s-badge info">8 Tabs</span><span class="chev">▾</span></summary>
+    <div class="acc-body" style="padding-left:22px;">
+      <p>The first tab that automatically opens is <b>Overview</b>. Click the tab name at the top of the panel to switch.</p>
+
+      <details class="sub">
+        <summary>1️⃣ Overview<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Summary of mill identity and legality in four cards:</p>
+          <ul>
+            <li><b>Mill Identity</b> — legal entity, NIB, NPWP, year established, contact.</li>
+            <li><b>Facility Specifications</b> — facility type, capacity, number of drying beds, equipment, warehouse.</li>
+            <li><b>Farm Source Profile</b> — number of farmer partners, total land area, varieties, elevation, harvest season.</li>
+            <li><b>Certifications</b> — list of certifications with details.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>2️⃣ 🌱 Processor Profile<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Gallery display of mill profile photos (main large photo + thumbnail) along with a more personal profile narrative — suitable for initial introduction before further negotiation. Photos are loaded automatically from cloud storage a few moments after the tab is opened.</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>3️⃣ Quality &amp; Trace<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Coffee quality and traceability data:</p>
+          <ul>
+            <li><b>Cupping Scores (SCA)</b> — scores for the last 3 harvest years along with consistency trends.</li>
+            <li><b>Physical Quality Data</b> — moisture, screen size, number of defects, density, water activity.</li>
+            <li><b>Traceability</b> — lot code format and chain of custody flow from farm to ready for export.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>4️⃣ Farmer Welfare<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Displays the farmer welfare score (0–100) along with its forming components: price transparency, payment speed, benefits/THR, contract compliance, and farmer satisfaction survey results (if already conducted by the Validator). If the survey has not been conducted, the panel will display a note that this data will be filled by the Validator team.</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>5️⃣ Export Readiness<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Status of three mandatory export documents for Indonesian coffee origin, each with status, document number, and validity date:</p>
+          <ul>
+            <li><b>🌿 Phytosanitary Certificate</b> — from the Indonesian Quarantine Agency (Barantan/IQFAST).</li>
+            <li><b>📄 ICO Certificate of Origin</b> — from the Indonesian Ministry of Trade.</li>
+            <li><b>📋 Export Permit (PEB)</b> — from Indonesian Customs.</li>
+          </ul>
+          <div class="callout note"><b>Important note</b>The above documents are obligations of the Indonesian party (mill/exporter). Buyers in destination countries (e.g., US) still have their own document obligations — see the <b>Buyer Tools</b> tab.</div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>6️⃣ Buyer Tools<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Collection of data and calculators that help your import process:</p>
+          <ul>
+            <li><b>FSVP Data Support</b> — supporting data for compiling the US buyer's FSVP (Foreign Supplier Verification Program): hazard analysis, supplier verification, corrective actions, FDA facility registration date.</li>
+            <li><b>Prior Notice Data Pack</b> — ready-to-use data for FDA Prior Notice (PNSI) submission: manufacturer, grower, lot code, FDA registration number, quantity, HTS code.</li>
+            <li><b>Landed Cost Calculator</b> — cost breakdown to US port per lb: FOB price, ocean freight, insurance, customs duty, MPF, HMF, brokerage, up to total landed cost.</li>
+            <li><b>Trade Finance &amp; Payment Protection</b> — escrow options, installment payments, letter of credit, and currency hedging offered by the mill.</li>
+            <li><b>Sample Logistics &amp; Cupping Feedback</b> — timeline of sample shipment status from Indonesia to your roastery.</li>
+          </ul>
+          <div class="callout demo"><b>Feature in development</b>The download data pack buttons (FSVP/Prior Notice), trade finance request buttons, and cupping notes columns ("Add Score/Notes/Decision") are currently sample displays and not yet connected to real processes.</div>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>7️⃣ Origin Story<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Mill origin narrative automatically generated from verified data — useful for your marketing/product label materials. Short/Medium/Long format options are available and high-resolution photo downloads (currently still sample buttons, not fully functional).</p>
+        </div>
+      </details>
+
+      <details class="sub">
+        <summary>8️⃣ ✅ Verification<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>The most important tab for assessing mill credibility — displays the transparent work results of <b>three types of QBridge Validators</b>:</p>
+          <ul>
+            <li><b>📄 Document Validator</b> — inspects legality (NIB, NPWP, deed, business permit) and export documents.</li>
+            <li><b>🔧 Physical &amp; Process Validator</b> — inspects warehouse, equipment, processing SOP, and storage directly.</li>
+            <li><b>☕ Quality Validator</b> — conducts independent cupping and gives SCA breakdown scores (aroma, flavor, aftertaste, acidity, body, balance, etc.).</li>
+          </ul>
+          <p>Each card shows the validator name, certificate number, inspection method, date, result (Pass / Pass with Notes / Fail / Not Yet), and additional notes. For passed results, more detailed inspection details will appear (document checklist, physical checklist, or cupping score breakdown per sample).</p>
+          <p>The overall mill status (banner at the top) only changes to <b>QBridge Verified</b> after all three types of validation have passed. To understand this flow more deeply, see the <i>Validator Dashboard</i> guide.</p>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+  <div class="section-lede" id="aksi-en">
+    <h2>⚡ Quick Actions</h2>
+    <p>Buttons at the very bottom of the mill detail panel.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">⚡</span><span class="s-title">Action buttons below the detail panel</span><span class="s-badge demo">Partially demo</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Below the eight tabs, there are five quick buttons: <i>Download Full Profile (PDF)</i>, <i>Contact Mill (English)</i>, <i>Request Shipping Quote</i>, <i>Add to Shortlist</i>, and <i>Schedule Video Call</i>.</p>
+      <div class="callout demo"><b>Feature in development</b>These five buttons are currently visual/placeholder and not yet connected to real functions. For direct contact, use the contact person data on the <b>Overview</b> tab, or the <i>"Open Processor Profile Page (Full View)"</i> link available in the Processor form to view the mill's complete profile on a separate page.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="akun-en">
+    <h2>👤 Account Profile &amp; Import Licenses</h2>
+    <p>Filling in your company data as a buyer.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">👤</span><span class="s-title">Buyer Account Profile</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Open via the <b>👤 Account</b> link in the navbar. This modal consists of two parts:</p>
+      <h4>Company Data</h4>
+      <div class="kv">
+        <dt>Company/Organization</dt><dd>Buyer company name.</dd>
+        <dt>Contact Person</dt><dd>Purchasing person in charge name.</dd>
+        <dt>Email &amp; Phone</dt><dd>Contact that can be reached by mill/QBridge.</dd>
+        <dt>Country</dt><dd>Import destination country.</dd>
+        <dt>Full Address</dt><dd>Billing/shipping address.</dd>
+      </div>
+      <h4>✅ Import Licenses &amp; Regulatory Compliance</h4>
+      <p>Check all import permits and memberships held by your company — this information helps QBridge and mills adjust documents that need to be prepared. Available options include among others FDA FSVP, FDA Registration, EUDR, EU/USDA/JAS Organic Import, Fair Trade &amp; Rainforest Alliance license, Canada SFCR, UK Retained EU Law, AU Biosecurity, Licensed Importer/Customs Broker, ICO/SCA Member, up to Carbon Neutral and B Corp Certified.</p>
+      <p>Click <b>💾 Save Profile</b> to save. Data is stored in the browser you are currently using (localStorage), so it will automatically refill when you open this modal later — on the same device/browser.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="backup-en">
+    <h2>💾 Backup &amp; Data Synchronization</h2>
+    <p>Why the mill list can differ between devices, and how to move it.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💾</span><span class="s-title">Export &amp; Import Data (JSON)</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Because mill data is stored locally in the browser (localStorage), moving data between devices or sharing backups is done via JSON file:</p>
+      <ul>
+        <li><b>💾 Export</b> — downloads all currently displayed mill data as a <code>qbridge_data_&lt;date&gt;.json</code> file.</li>
+        <li><b>📁 Import</b> — reloads that JSON file, replacing the mill data currently stored in your browser.</li>
+      </ul>
+      <div class="callout warn"><b>Attention</b>Importing a JSON file will overwrite the mill data currently stored in your browser. Make sure the file to be imported is correct and up-to-date before proceeding.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="tips-en">
+    <h2>💡 Tips &amp; Important Notes</h2>
+    <p>Some notes for a smoother browsing experience.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💡</span><span class="s-title">Summary of usage tips</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <ul>
+        <li>Start with the <b>Verification Level → QBridge Verified</b> filter if you prioritize mills that have passed all three validation stages.</li>
+        <li>Use the <b>Verification</b> tab to check data credibility before contacting the mill — don't just rely on the status badge on the card.</li>
+        <li>The <b>Farmer Welfare</b> score displayed on the card is a preliminary calculation based on data entered by the processor; the final/independent score is in the welfare verification sub-section on the <b>Verification</b> tab after Physical Validator inspection.</li>
+        <li>If the mill list is empty, the page will suggest adding data via <a href="processor.html">Processor Form</a> — this is normal if there is no imported data on your device yet.</li>
+        <li>Several buttons (Request Sample, Download PDF, Contact Mill, etc.) are still sample displays (placeholder) that will be activated in the next release — already marked in the relevant sections above.</li>
+      </ul>
+      <div class="badge-legend">
+        <span><span class="dot" style="background:#c0392b"></span>Must be noted</span>
+        <span><span class="dot" style="background:#16a085"></span>Already active</span>
+        <span><span class="dot" style="background:#b9770e"></span>Still display/placeholder</span>
+      </div>
+    </div>
+  </details>
+
+  <footer>This guide is compiled based on the structure &amp; code of <code>buyer-dashboard.html</code> QBridge — Verified Producer Registry for Indonesian Coffee.</footer>
+</div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const targetLang = this.dataset.target;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      document.querySelectorAll('[data-lang]').forEach(el => { el.classList.remove('active'); });
+      document.querySelector('[data-lang="' + targetLang + '"]').classList.add('active');
+      document.documentElement.lang = targetLang;
+    });
+  });
+
+  function expandAll(lang) {
+    document.querySelectorAll('[data-lang="' + lang + '"] details').forEach(function(d){ d.open = true; });
+  }
+  function collapseAll(lang) {
+    document.querySelectorAll('[data-lang="' + lang + '"] details.acc').forEach(function(d){ d.open = false; });
+  }
+
+  document.querySelectorAll('#toc-id a, #toc-en a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var id = a.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if(!target) return;
+      var next = target.nextElementSibling;
+      if(next && next.tagName === 'DETAILS'){ next.open = true; }
+      target.scrollIntoView({behavior: 'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QBridge Validator Dashboard Guide | Panduan Validator Dashboard</title>
+<style>
+  :root{
+    --navy:#1b2733; --navy2:#2c3e50; --accent:#e67e22; --accent2:#d35400;
+    --teal:#1abc9c; --blue:#3498db; --purple:#9b59b6; --orange:#e67e22; --red:#c0392b;
+    --bg:#f2f5f8; --card:#ffffff; --line:#e4e9ee; --text:#25313c; --muted:#6b7a86;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.62;}
+  a{color:var(--accent);}
+  .wrap{max-width:940px;margin:0 auto;padding:0 20px 90px;}
+
+  /* Language Toggle */
+  .lang-toggle{position:fixed;top:20px;right:20px;z-index:1000;display:flex;gap:0;background:var(--card);border-radius:30px;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden;border:1px solid var(--line);}
+  .lang-toggle button{border:none;background:transparent;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;color:var(--muted);}
+  .lang-toggle button.active{background:var(--navy2);color:#fff;}
+  .lang-toggle button:hover:not(.active){background:var(--bg);color:var(--text);}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#3b5166 100%);color:#fff;padding:46px 20px 54px;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(230,126,34,.35),transparent 70%);}
+  .hero::before{content:"";position:absolute;left:-50px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(26,188,156,.25),transparent 70%);}
+  .hero-inner{max-width:940px;margin:0 auto;position:relative;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:30px;font-size:12.5px;font-weight:600;}
+  .eyebrow b{color:#ffb066;}
+  .hero h1{font-size:clamp(26px,4vw,36px);margin:18px 0 10px;font-weight:800;letter-spacing:-.3px;}
+  .hero p{max-width:660px;color:#cdd7e0;font-size:15.5px;margin:0;}
+  .hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:#a9b7c4;}
+
+  /* TOC */
+  .toc-card{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(20,30,45,.10);padding:20px 22px;margin-top:-30px;position:relative;z-index:3;}
+  .toc-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px;}
+  .toc-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .toc-list a{font-size:13px;font-weight:600;color:var(--navy2);background:#f0f3f6;border:1px solid var(--line);padding:7px 13px;border-radius:20px;text-decoration:none;transition:.15s;}
+  .toc-list a:hover{background:var(--navy2);color:#fff;border-color:var(--navy2);}
+  .controls{display:flex;gap:10px;margin-top:16px;}
+  .controls button{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--navy2);padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s;}
+  .controls button:hover{background:var(--navy2);color:#fff;border-color:var(--navy2);}
+
+  .section-lede{margin:38px 0 16px;}
+  .section-lede h2{font-size:20px;margin:0 0 4px;}
+  .section-lede p{color:var(--muted);font-size:14px;margin:0;}
+
+  /* ACCORDION */
+  details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,30,45,.04);overflow:hidden;scroll-margin-top:20px;}
+  details.acc[open]{box-shadow:0 12px 30px rgba(20,30,45,.09);}
+  details.acc>summary{cursor:pointer;list-style:none;padding:17px 20px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:15.5px;color:var(--navy2);}
+  details.acc>summary::-webkit-details-marker{display:none;}
+  .s-ico{font-size:19px;flex:0 0 auto;}
+  .s-title{flex:1;}
+  .s-badge{font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:4px 9px;border-radius:20px;flex:0 0 auto;white-space:nowrap;}
+  .s-badge.penting{background:#fdecea;color:#c0392b;}
+  .s-badge.setup{background:#fff4e0;color:#b9770e;}
+  .s-badge.info{background:#e8f6f3;color:#16a085;}
+  .chev{flex:0 0 auto;color:var(--muted);transition:transform .25s ease;font-size:13px;}
+  details.acc[open] .chev{transform:rotate(180deg);}
+  .acc-body{padding:2px 22px 22px 51px;font-size:14.3px;}
+  .acc-body p{margin:0 0 12px;}
+  .acc-body ul{margin:0 0 12px;padding-left:19px;}
+  .acc-body li{margin-bottom:6px;}
+  .acc-body h4{font-size:13.5px;margin:16px 0 8px;color:var(--navy2);}
+
+  /* NESTED SUB-ACCORDION */
+  details.sub{border-radius:11px;margin:10px 0;overflow:hidden;border:1px solid var(--line);border-left-width:5px;background:#fafbfc;}
+  details.sub>summary{cursor:pointer;list-style:none;padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:13.8px;}
+  details.sub>summary::-webkit-details-marker{display:none;}
+  details.sub .chev{margin-left:auto;font-size:12px;color:var(--muted);transition:transform .2s;}
+  details.sub[open] .chev{transform:rotate(180deg);}
+  .sub-body{padding:0 16px 16px 40px;font-size:13.8px;}
+  .sub-body p{margin:0 0 10px;}
+  .sub-body ul{margin:0 0 10px;padding-left:18px;}
+  .sub-body li{margin-bottom:5px;}
+  .sub.teal{border-left-color:var(--teal);} .sub.teal>summary{color:#0e7a63;}
+  .sub.blue{border-left-color:var(--blue);} .sub.blue>summary{color:#1f618d;}
+  .sub.purple{border-left-color:var(--purple);} .sub.purple>summary{color:#7d3c98;}
+  .sub.orange{border-left-color:var(--orange);} .sub.orange>summary{color:#b9770e;}
+  .sub.green{border-left-color:#27ae60;} .sub.green>summary{color:#1e8449;}
+  .sub.red{border-left-color:var(--red);} .sub.red>summary{color:#a93226;}
+
+  /* CALLOUTS */
+  .callout{border-radius:10px;padding:12px 14px;font-size:13.3px;margin:10px 0;border:1px solid transparent;}
+  .callout b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
+  .callout.tip{background:#eefaf6;border-color:#c9ecdf;color:#0e6b52;}
+  .callout.warn{background:#fff8e8;border-color:#f6e3ab;color:#8a5a05;}
+  .callout.note{background:#eef4fb;border-color:#cfe0f2;color:#245786;}
+  .callout.crit{background:#fdecea;border-color:#f3c6c1;color:#a02c1c;}
+
+  .pill-grid{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px;}
+  .pill{background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:20px;font-size:12.3px;color:var(--navy2);font-weight:600;}
+
+  .kv{display:grid;grid-template-columns:180px 1fr;gap:4px 14px;font-size:13.3px;margin:8px 0 14px;}
+  .kv dt{color:var(--muted);font-weight:600;}
+  .kv dd{margin:0;}
+
+  .grade-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+  .grade-table th,.grade-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;}
+  .grade-table th{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;}
+  .grade-chip{display:inline-block;padding:3px 10px;border-radius:14px;font-weight:800;font-size:12px;}
+
+  .flow{counter-reset:step;margin:8px 0 12px;padding:0;list-style:none;}
+  .flow li{counter-increment:step;position:relative;padding-left:30px;margin-bottom:9px;}
+  .flow li::before{content:counter(step);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--navy2);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:50px;padding-top:22px;border-top:1px solid var(--line);}
+
+  /* Language-specific display */
+  [data-lang]{display:none;}
+  [data-lang].active{display:block;}
+  [data-lang] .acc-body, [data-lang] .sub-body, [data-lang] .callout, [data-lang] .pill-grid, [data-lang] .kv, [data-lang] .flow, [data-lang] .grade-table, [data-lang] .section-lede, [data-lang] .toc-card, [data-lang] .hero, [data-lang] footer{display:block;}
+  [data-lang] details{display:block;}
+
+  @media(max-width:600px){
+    .acc-body{padding-left:20px;}
+    .sub-body{padding-left:16px;}
+    .kv{grid-template-columns:1fr;}
+    .lang-toggle{top:10px;right:10px;}
+    .lang-toggle button{padding:6px 12px;font-size:12px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="lang-btn active" data-target="id">🇮🇩 ID</button>
+  <button class="lang-btn" data-target="en">🇬🇧 EN</button>
+</div>
+
+<!-- INDONESIAN VERSION -->
+<div data-lang="id" class="active">
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">✅ <b>QBridge</b> · Panduan Pengguna</span>
+    <h1>Validator Dashboard</h1>
+    <p>Panduan lengkap untuk tim Validator QBridge dalam memeriksa dan memvalidasi profil mill kopi — mencakup dokumen, fisik &amp; proses, kualitas cupping, dan kesejahteraan petani.</p>
+    <div class="meta">
+      <span>📄 Berkas rujukan: <code>validator-dashboard.html</code></span>
+      <span>👤 Untuk peran: Validator QBridge</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="toc-card">
+    <div class="toc-title">Lompat ke bagian</div>
+    <div class="toc-list" id="toc-id">
+      <a href="#tentang-id">Tentang halaman ini</a>
+      <a href="#setup-id">Menyiapkan profil validator</a>
+      <a href="#dashboard-id">Statistik &amp; filter</a>
+      <a href="#tabel-id">Tabel mill</a>
+      <a href="#lock-id">Sistem lock validator</a>
+      <a href="#form-id">Form validasi</a>
+      <a href="#badge-id">Badge hasil verifikasi</a>
+      <a href="#tips-id">Tips penting</a>
+    </div>
+    <div class="controls">
+      <button onclick="expandAll('id')" type="button">⬇️ Buka semua bagian</button>
+      <button onclick="collapseAll('id')" type="button">⬆️ Tutup semua bagian</button>
+    </div>
+  </div>
+
+  <div class="section-lede" id="tentang-id">
+    <h2>🧭 Mulai di sini</h2>
+    <p>Peran validator dalam ekosistem QBridge.</p>
+  </div>
+
+  <details class="acc" open>
+    <summary><span class="s-ico">🧭</span><span class="s-title">Tentang Validator Dashboard</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Validator Dashboard adalah "meja kerja" tim pemeriksa QBridge untuk memverifikasi kebenaran data yang diisi processor lewat Formulir Profil Processor &amp; Kebun. Hasil kerja Anda di sinilah yang menentukan status verifikasi mill yang akhirnya tampil ke buyer di <b>Buyer Dashboard</b>.</p>
+      <p>Ada empat <b>tipe validator</b>, dan tipe akun Anda menentukan bagian mana dari formulir validasi yang akan Anda lihat &amp; isi:</p>
+      <table class="grade-table">
+        <thead><tr><th>Tipe Validator</th><th>Sertifikasi</th><th>Mengisi bagian</th></tr></thead>
+        <tbody>
+          <tr><td><b>Administrasi</b></td><td>—</td><td>A. Validator Dokumen + D. Farmer Satisfaction Survey + E. Status Akhir</td></tr>
+          <tr><td><b>Processing</b></td><td>QP1 &amp; QP2</td><td>C. Validator Fisik &amp; Proses + F. Welfare Score Verification + E. Status Akhir</td></tr>
+          <tr><td><b>Kualitas Beans</b></td><td>QGrader / CVA</td><td>B. Validator Quality (cupping) + E. Status Akhir</td></tr>
+          <tr><td><b>Keduanya</b></td><td>QP1, QP2, QGrader/CVA</td><td>Semua bagian (A, B, C, F, E) — akses penuh</td></tr>
+        </tbody>
+      </table>
+      <div class="callout note"><b>Admin</b>Akun dengan role Admin otomatis mendapat akses setara tipe "Keduanya" tanpa perlu mengunggah sertifikat apa pun.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="setup-id">
+    <h2>👤 Menyiapkan Profil Validator</h2>
+    <p>Wajib dilakukan sebelum bisa membuka formulir validasi mill mana pun.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">👤</span><span class="s-title">Mengisi Validator Account</span><span class="s-badge setup">Wajib di Awal</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Buka lewat tautan <b>👤 Edit Account</b> di navbar. Anda tidak dapat membuka formulir validasi mill mana pun sebelum profil ini lengkap — sistem akan otomatis mengarahkan Anda ke sini jika mencoba membuka mill tanpa profil.</p>
+      <h4>1. Tipe Validator</h4>
+      <p>Pilih salah satu dari empat tipe di atas (Processing / Kualitas Beans / Keduanya / Administrasi). Pilihan ini menentukan bagian sertifikasi mana yang perlu dilengkapi, dan bagian formulir validasi mana yang akan Anda lihat nantinya.</p>
+      <h4>2. Biodata Validator</h4>
+      <div class="kv">
+        <dt>Kode Validator</dt><dd>Digenerate otomatis oleh admin, atau bisa Anda generate sendiri lewat tombol <b>⚡ Generate Kode</b> — gunakan <b>🔄 Refresh Kode dari Admin</b> bila admin baru saja menetapkan kode untuk Anda.</dd>
+        <dt>Nama, Alamat, Telepon, Email</dt><dd>Data kontak pribadi Anda sebagai validator resmi.</dd>
+        <dt>Upload KTP / ID</dt><dd>Format PDF/JPG/PNG, maksimal 5MB. Tidak perlu diunggah ulang jika sudah pernah diunggah sebelumnya.</dd>
+      </div>
+      <h4>3. Sertifikasi</h4>
+      <p>Bagian ini menyesuaikan dengan tipe validator yang Anda pilih:</p>
+      <ul>
+        <li><b>Kualitas Beans / Keduanya</b> → wajib mengisi nomor &amp; masa berlaku sertifikat <b>QGrader/CVA</b>, plus unggah salinannya.</li>
+        <li><b>Processing / Keduanya</b> → wajib mengisi nomor &amp; masa berlaku sertifikat <b>QP1</b>; QP2 opsional namun jika diisi, QP1 wajib ada.</li>
+      </ul>
+      <p>Setelah tersimpan, sertifikat yang sudah pernah diunggah akan ditampilkan kembali pada bagian <b>📜 Sertifikat Tersimpan</b> setiap kali Anda membuka modal ini. Klik <b>💾 Simpan Profile</b> untuk menyelesaikan.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="dashboard-id">
+    <h2>📊 Statistik &amp; Filter</h2>
+    <p>Ringkasan cepat kondisi seluruh mill di sistem.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📊</span><span class="s-title">Kartu statistik &amp; filter bar</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Enam kartu statistik di bagian atas memberi gambaran cepat: <b>Total Mills</b>, <b>Document Verified</b>, <b>Menunggu Fisik</b>, <b>Menunggu Quality</b>, <b>QBridge Verified</b>, dan <b>Rejected</b>.</p>
+      <p>Di bawahnya, gunakan filter bar untuk mempersempit tabel mill:</p>
+      <div class="kv">
+        <dt>Filter Status</dt><dd>Pending Verification, Document Verified, Physical Verified, Quality Verified, QBridge Verified, atau Rejected.</dd>
+        <dt>Filter "Semua"</dt><dd>Butuh Validasi Dokumen / Butuh Validasi Fisik / Butuh Validasi Quality — cocok untuk fokus pada pekerjaan sesuai tipe validator Anda.</dd>
+        <dt>Cari nama mill</dt><dd>Pencarian teks bebas berdasarkan nama mill.</dd>
+      </div>
+      <div class="callout tip"><b>Tips</b>Jika Anda validator tipe <i>Kualitas Beans</i>, gunakan filter "Butuh Validasi Quality" agar tabel hanya menampilkan mill yang benar-benar menunggu pekerjaan Anda.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="tabel-id">
+    <h2>📋 Tabel Mill untuk Verifikasi</h2>
+    <p>Daftar mill dan cara membuka formulir validasinya.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📋</span><span class="s-title">Membaca &amp; menggunakan tabel mill</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Tabel menampilkan tujuh kolom: <b>Mill</b>, <b>Region</b>, <b>Status Verifikasi</b>, dan status tiga jenis pemeriksaan (<b>Dokumen</b>, <b>Fisik</b>, <b>Quality</b>) masing-masing dengan badge Ya/Tidak/Peringatan, serta kolom <b>Aksi</b> berisi tombol untuk membuka formulir validasi mill tersebut.</p>
+      <p>Klik tombol aksi pada baris mill untuk membuka <b>modal Form Validasi</b> — isi form sesuai tipe validator Anda (lihat bagian <a href="#form-id">Form Validasi</a>), lalu klik <b>💾 Simpan Validasi</b> di footer modal.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="lock-id">
+    <h2>🔒 Sistem Lock Validator</h2>
+    <p>Mekanisme penting agar dua validator tidak bekerja di mill &amp; tahap yang sama secara bersamaan.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🔒</span><span class="s-title">Cara kerja lock — wajib dipahami</span><span class="s-badge penting">Penting</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Saat Anda membuka formulir validasi sebuah mill, sistem otomatis mengunci bagian yang relevan dengan tipe Anda (dokumen/fisik/quality) atas nama Anda. Ini mencegah dua validator dengan tipe yang sama mengerjakan bagian yang sama secara bersamaan dan saling menimpa data.</p>
+      <ul>
+        <li>Jika bagian tersebut sudah dikunci oleh <b>validator lain</b>, Anda akan melihat pesan <i>"Mill ini sudah di-handle oleh validator lain"</i> dan akses ditolak — pilih mill lain untuk sementara.</li>
+        <li>Jika bagian tersebut dikunci oleh <b>Anda sendiri</b> (dari sesi sebelumnya), Anda tetap bisa membuka dan melanjutkan pekerjaan seperti biasa.</li>
+        <li>Validator tipe <b>Keduanya</b> mengunci ketiga jenis (dokumen, fisik, quality) sekaligus, sehingga hanya bisa membuka mill jika tidak ada satu pun bagian yang sedang dikunci validator lain.</li>
+        <li><b>Admin selalu bisa melewati (bypass) lock ini</b> kapan pun diperlukan.</li>
+      </ul>
+      <p>Setiap kali formulir dibuka pada bagian yang terkunci oleh orang lain, sebuah banner kuning akan menampilkan nama &amp; kode validator yang sedang menanganinya beserta waktu kunci dibuat dan terakhir diperbarui.</p>
+      <div class="callout warn"><b>Perhatian</b>Jangan mencoba mengakali sistem lock ini — jika Anda memerlukan akses ke mill yang sedang dikunci validator lain (misalnya karena mereka cuti), hubungi Admin untuk membuka aksesnya.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="form-id">
+    <h2>📝 Form Validasi</h2>
+    <p>Isi form dengan struktur berikut. Bagian mana saja yang tampil bergantung pada tipe validator Anda (lihat tabel di bagian <a href="#tentang-id">Tentang</a>).</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📝</span><span class="s-title">Struktur lengkap Form Validasi (bagian A–F)</span><span class="chev">▾</span></summary>
+    <div class="acc-body" style="padding-left:22px;">
+
+      <details class="sub teal">
+        <summary>📄 A. Validator Dokumen<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Diisi oleh tipe <b>Administrasi</b> dan <b>Keduanya</b>. Nama validator &amp; nomor sertifikat terisi otomatis dari profil Anda. Isi tanggal pemeriksaan, metode (On-site/Online/Hybrid), dan <b>Hasil Verifikasi Dokumen</b> (Lulus / Lulus dengan Catatan / Tidak Lulus / Belum).</p>
+          <p>Lanjutkan dengan checklist detail per dokumen — masing-masing dinilai <i>Ada &amp; Valid</i> / <i>Perlu Perbaikan</i> / <i>Tidak Ada</i> (atau status setara sesuai jenis dokumennya):</p>
+          <div class="pill-grid">
+            <span class="pill">NIB</span><span class="pill">NPWP</span><span class="pill">Akta Pendirian</span><span class="pill">Izin Usaha</span>
+            <span class="pill">Phytosanitary</span><span class="pill">ICO Certificate</span><span class="pill">Export Permit (PEB)</span>
+            <span class="pill">FDA Registration</span><span class="pill">Organic Cert</span><span class="pill">Fair Trade Cert</span>
+            <span class="pill">Kontrak Petani</span><span class="pill">Surat Pernyataan</span>
+          </div>
+          <p>Akhiri dengan tanggal selesai pemeriksaan dan catatan ringkas hasil pemeriksaan dokumen.</p>
+        </div>
+      </details>
+
+      <details class="sub purple">
+        <summary>☕ B. Validator Quality (QGrader / CVA)<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Diisi oleh tipe <b>Kualitas Beans</b> dan <b>Keduanya</b>. Isi tanggal validasi, metode cupping (SCA Standard 5 cups / Indonesian Protocol / Blind Cupping / Virtual Cupping), dan hasil verifikasi keseluruhan.</p>
+          <h4 style="margin-top:6px;">Detail sample yang di-cupping</h4>
+          <p>Masukkan <b>jumlah sample</b> (1–20) — tabel baris sample (nama, metode proses, tahun panen) akan menyesuaikan otomatis jumlahnya.</p>
+          <h4>Score Breakdown per sample</h4>
+          <p>Untuk tiap sample, isi skor SCA per atribut: <i>Fragrance/Aroma (Dry &amp; Break)</i>, <i>Flavor</i>, <i>Aftertaste</i>, <i>Acidity</i>, <i>Body</i>, <i>Uniformity</i>, <i>Clean Cup</i>, <i>Sweetness</i>, <i>Overall</i>, dan jumlah <i>Defect</i>. Total skor SCA terhitung otomatis begitu Anda mengisi tiap komponen.</p>
+        </div>
+      </details>
+
+      <details class="sub blue">
+        <summary>🔧 C. Validator Fisik &amp; Proses (Q Processing)<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Diisi oleh tipe <b>Processing</b> dan <b>Keduanya</b>. Isi tanggal validasi, metode inspeksi (On-site Visit/Virtual Audit/Hybrid/Third-Party), dan hasil verifikasi keseluruhan.</p>
+          <p>Lanjutkan dengan checklist detail per aspek, masing-masing dinilai <i>Lulus</i> / <i>Lulus dengan Catatan</i> / <i>Tidak Lulus</i>:</p>
+          <div class="pill-grid">
+            <span class="pill">Fasilitas Gudang &amp; Rambang</span><span class="pill">Peralatan Processing</span>
+            <span class="pill">SOP Processing</span><span class="pill">Drying &amp; Storage</span>
+            <span class="pill">Fermentasi &amp; Wet Mill</span><span class="pill">Sorting &amp; Grading</span>
+          </div>
+          <p>Tambahkan catatan temuan inspeksi fisik di kolom catatan.</p>
+        </div>
+      </details>
+
+      <details class="sub orange">
+        <summary>😊 D. Farmer Satisfaction Survey<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Diisi oleh tipe <b>Administrasi</b>. Bagian ini merekam hasil wawancara langsung dengan sampel petani mitra untuk mengukur kepuasan &amp; kesejahteraan mereka secara independen. Isi jumlah petani yang disurvei, rata-rata skor kepuasan (skala 1–10), metode survei (wawancara langsung/telepon-WhatsApp/kuesioner tertulis/focus group), tanggal survei, serta ringkasan feedback atau keluhan utama petani.</p>
+        </div>
+      </details>
+
+      <details class="sub green">
+        <summary>🌾 F. Welfare Score — Verifikasi Validator (Independent)<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Diisi oleh tipe <b>Processing</b> dan <b>Keduanya</b>. Bagian ini terdiri dari dua sub-bagian:</p>
+          <ul>
+            <li><b>Welfare Score Preview</b> — menampilkan pratinjau skor kesejahteraan berdasarkan data yang <i>diklaim processor</i> (harga, THR/tunjangan, SOP, hubungan dengan petani, dsb).</li>
+            <li><b>Welfare Verification</b> — di sinilah Anda melakukan verifikasi <i>independen</i> berdasarkan observasi lapangan &amp; wawancara petani, mengonfirmasi (atau mengoreksi) klaim yang diisi processor lewat checklist dan pilihan ganda.</li>
+          </ul>
+          <div class="callout note"><b>Kenapa terpisah dari klaim processor</b>Tujuannya agar skor Farmer Welfare yang akhirnya dilihat buyer benar-benar mencerminkan kondisi di lapangan, bukan hanya klaim sepihak dari processor.</div>
+        </div>
+      </details>
+
+      <details class="sub red">
+        <summary>🏆 E. Status &amp; Catatan Akhir<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Muncul untuk semua tipe validator. Isi <b>Tanggal Verifikasi Selesai</b> dan <b>Catatan Akhir Tim Validasi</b> — ringkasan keseluruhan hasil validasi yang akan tampil ke buyer pada tab Verification.</p>
+          <p>Banner status di bagian paling atas modal akan berubah otomatis mengikuti kombinasi hasil A, C, dan B (lihat bagian <a href="#badge-id">Badge Hasil Verifikasi</a> untuk detail progresinya).</p>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+  <div class="section-lede" id="badge-id">
+    <h2>🏅 Badge Hasil Verifikasi</h2>
+    <p>Bagaimana status &amp; badge mill terbentuk dari hasil kerja validator.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🏅</span><span class="s-title">Progresi status &amp; badge kualitas</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <h4>Progresi status banner (di dalam modal)</h4>
+      <ul class="flow">
+        <li><b>Belum Diverifikasi</b> — belum ada hasil apa pun.</li>
+        <li><b>Document Verified</b> — Validator Dokumen sudah Lulus (dengan/tanpa catatan), dua tahap lain belum.</li>
+        <li><b>Physical Verified</b> — Dokumen &amp; Fisik lulus, menunggu hasil Quality.</li>
+        <li><b>Quality Verified</b> — Dokumen &amp; Quality lulus, menunggu hasil Fisik.</li>
+        <li><b>QBridge Verified</b> — ketiga tahap (Dokumen, Fisik, Quality) sudah Lulus semua.</li>
+        <li><b>Tidak Lulus</b> — muncul jika salah satu dari ketiga tahap diberi hasil "Tidak Lulus".</li>
+      </ul>
+      <h4>Badge kualitas (di tabel &amp; tab Buyer Dashboard)</h4>
+      <p>Terpisah dari status di atas, sistem juga menghitung badge kualitas berdasarkan jumlah tahap yang lulus (0–3) dan skor Farmer Welfare independen:</p>
+      <table class="grade-table">
+        <thead><tr><th>Badge</th><th>Syarat</th></tr></thead>
+        <tbody>
+          <tr><td><span class="grade-chip" style="background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);color:#fff;">💎 Platinum</span></td><td>3/3 tahap lulus <b>+</b> skor Welfare ≥ 90</td></tr>
+          <tr><td><span class="grade-chip" style="background:#ffd700;color:#7d5e00;">🏆 Gold</span></td><td>3/3 tahap lulus</td></tr>
+          <tr><td><span class="grade-chip" style="background:#e8e8e8;color:#555;">🥈 Silver</span></td><td>2/3 tahap lulus</td></tr>
+          <tr><td><span class="grade-chip" style="background:#cd7f32;color:#fff;">🥉 Bronze</span></td><td>1/3 tahap lulus</td></tr>
+          <tr><td><span class="grade-chip" style="background:#ecf0f1;color:#95a5a6;">⏳ Belum Terverifikasi</span></td><td>0/3 tahap lulus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="section-lede" id="tips-id">
+    <h2>💡 Tips &amp; Hal Penting</h2>
+    <p>Ringkasan agar proses validasi konsisten dan akurat.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💡</span><span class="s-title">Ringkasan tips untuk validator</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <ul>
+        <li>Selalu lengkapi <b>Validator Account</b> Anda terlebih dahulu — tanpa profil dan sertifikasi yang sesuai tipe, sistem akan memblokir akses ke formulir validasi.</li>
+        <li>Perhatikan banner <b>🔒 lock</b> setiap kali membuka mill — jika bagian yang ingin Anda kerjakan sudah dikunci validator lain, jangan memaksa, pilih mill lain atau hubungi Admin.</li>
+        <li>Untuk hasil yang paling kredibel, isi bagian <b>Detail Pemeriksaan</b> (checklist per item) selengkap mungkin, bukan hanya memilih hasil akhir "Lulus" tanpa rincian — detail inilah yang tampil ke buyer di tab Verification.</li>
+        <li>Bagian <b>F. Welfare Score Verification</b> sengaja dipisahkan dari klaim processor — isi berdasarkan temuan lapangan Anda sendiri, bukan menyalin data yang sudah diisi processor.</li>
+        <li>Selalu klik <b>💾 Simpan Validasi</b> setelah selesai mengisi — data tidak tersimpan otomatis saat modal ditutup begitu saja.</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer>Panduan ini disusun berdasarkan struktur &amp; kode <code>validator-dashboard.html</code> — QBridge Verified Producer Registry.</footer>
+</div>
+
+</div>
+
+<!-- ENGLISH VERSION -->
+<div data-lang="en">
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">✅ <b>QBridge</b> · User Guide</span>
+    <h1>Validator Dashboard</h1>
+    <p>Complete guide for QBridge Validator teams in inspecting and validating coffee mill profiles — covering documents, physical &amp; process, cupping quality, and farmer welfare.</p>
+    <div class="meta">
+      <span>📄 Reference file: <code>validator-dashboard.html</code></span>
+      <span>👤 For role: QBridge Validator</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="toc-card">
+    <div class="toc-title">Jump to section</div>
+    <div class="toc-list" id="toc-en">
+      <a href="#tentang-en">About this page</a>
+      <a href="#setup-en">Setting up validator profile</a>
+      <a href="#dashboard-en">Statistics &amp; filters</a>
+      <a href="#tabel-en">Mill table</a>
+      <a href="#lock-en">Validator lock system</a>
+      <a href="#form-en">Validation form</a>
+      <a href="#badge-en">Verification badge results</a>
+      <a href="#tips-en">Important tips</a>
+    </div>
+    <div class="controls">
+      <button onclick="expandAll('en')" type="button">⬇️ Expand all sections</button>
+      <button onclick="collapseAll('en')" type="button">⬆️ Collapse all sections</button>
+    </div>
+  </div>
+
+  <div class="section-lede" id="tentang-en">
+    <h2>🧭 Start here</h2>
+    <p>The validator's role in the QBridge ecosystem.</p>
+  </div>
+
+  <details class="acc" open>
+    <summary><span class="s-ico">🧭</span><span class="s-title">About Validator Dashboard</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>The Validator Dashboard is the "workbench" for QBridge inspection teams to verify the accuracy of data entered by processors through the Processor &amp; Farm Profile Form. Your work here determines the mill's verification status that ultimately appears to buyers on the <b>Buyer Dashboard</b>.</p>
+      <p>There are four <b>validator types</b>, and your account type determines which sections of the validation form you will see &amp; fill:</p>
+      <table class="grade-table">
+        <thead><tr><th>Validator Type</th><th>Certification</th><th>Fills sections</th></tr></thead>
+        <tbody>
+          <tr><td><b>Administration</b></td><td>—</td><td>A. Document Validator + D. Farmer Satisfaction Survey + E. Final Status</td></tr>
+          <tr><td><b>Processing</b></td><td>QP1 &amp; QP2</td><td>C. Physical &amp; Process Validator + F. Welfare Score Verification + E. Final Status</td></tr>
+          <tr><td><b>Bean Quality</b></td><td>QGrader / CVA</td><td>B. Quality Validator (cupping) + E. Final Status</td></tr>
+          <tr><td><b>Both</b></td><td>QP1, QP2, QGrader/CVA</td><td>All sections (A, B, C, F, E) — full access</td></tr>
+        </tbody>
+      </table>
+      <div class="callout note"><b>Admin</b>Accounts with Admin role automatically get equivalent access to the "Both" type without needing to upload any certificates.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="setup-en">
+    <h2>👤 Setting Up Validator Profile</h2>
+    <p>Mandatory before you can open any mill validation form.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">👤</span><span class="s-title">Filling Validator Account</span><span class="s-badge setup">Required First</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Open via the <b>👤 Edit Account</b> link in the navbar. You cannot open any mill validation form before this profile is complete — the system will automatically redirect you here if you try to open a mill without a profile.</p>
+      <h4>1. Validator Type</h4>
+      <p>Choose one of the four types above (Processing / Bean Quality / Both / Administration). This choice determines which certification sections need to be completed, and which validation form sections you will see later.</p>
+      <h4>2. Validator Biodata</h4>
+      <div class="kv">
+        <dt>Validator Code</dt><dd>Automatically generated by admin, or you can generate it yourself via the <b>⚡ Generate Code</b> button — use <b>🔄 Refresh Code from Admin</b> if the admin has just assigned a code for you.</dd>
+        <dt>Name, Address, Phone, Email</dt><dd>Your personal contact data as an official validator.</dd>
+        <dt>Upload ID Card</dt><dd>PDF/JPG/PNG format, max 5MB. No need to re-upload if previously uploaded.</dd>
+      </div>
+      <h4>3. Certification</h4>
+      <p>This section adapts to the validator type you selected:</p>
+      <ul>
+        <li><b>Bean Quality / Both</b> → must fill in certificate number &amp; expiry for <b>QGrader/CVA</b>, plus upload a copy.</li>
+        <li><b>Processing / Both</b> → must fill in certificate number &amp; expiry for <b>QP1</b>; QP2 is optional but if filled, QP1 is required.</li>
+      </ul>
+      <p>Once saved, previously uploaded certificates will be displayed again in the <b>📜 Stored Certificates</b> section each time you open this modal. Click <b>💾 Save Profile</b> to complete.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="dashboard-en">
+    <h2>📊 Statistics &amp; Filters</h2>
+    <p>Quick overview of all mills in the system.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📊</span><span class="s-title">Statistics cards &amp; filter bar</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Six statistics cards at the top provide a quick overview: <b>Total Mills</b>, <b>Document Verified</b>, <b>Waiting Physical</b>, <b>Waiting Quality</b>, <b>QBridge Verified</b>, and <b>Rejected</b>.</p>
+      <p>Below, use the filter bar to narrow down the mill table:</p>
+      <div class="kv">
+        <dt>Status Filter</dt><dd>Pending Verification, Document Verified, Physical Verified, Quality Verified, QBridge Verified, or Rejected.</dd>
+        <dt>"All" Filter</dt><dd>Needs Document Validation / Needs Physical Validation / Needs Quality Validation — useful for focusing on work matching your validator type.</dd>
+        <dt>Search mill name</dt><dd>Free text search based on mill name.</dd>
+      </div>
+      <div class="callout tip"><b>Tip</b>If you are a <i>Bean Quality</i> validator, use the "Needs Quality Validation" filter so the table only shows mills that are actually waiting for your work.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="tabel-en">
+    <h2>📋 Mill Table for Verification</h2>
+    <p>Mill list and how to open their validation forms.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📋</span><span class="s-title">Reading &amp; using the mill table</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>The table displays seven columns: <b>Mill</b>, <b>Region</b>, <b>Verification Status</b>, and the status of three inspection types (<b>Document</b>, <b>Physical</b>, <b>Quality</b>) each with Yes/No/Warning badges, plus an <b>Action</b> column containing buttons to open that mill's validation form.</p>
+      <p>Click the action button on a mill row to open the <b>Validation Form modal</b> — fill the form according to your validator type (see the <a href="#form-en">Validation Form</a> section), then click <b>💾 Save Validation</b> in the modal footer.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="lock-en">
+    <h2>🔒 Validator Lock System</h2>
+    <p>Important mechanism so two validators don't work on the same mill &amp; stage simultaneously.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🔒</span><span class="s-title">How lock works — must understand</span><span class="s-badge penting">Important</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>When you open a mill's validation form, the system automatically locks the section relevant to your type (document/physical/quality) under your name. This prevents two validators of the same type from working on the same section simultaneously and overwriting each other's data.</p>
+      <ul>
+        <li>If the section is already locked by <b>another validator</b>, you will see a message <i>"This mill is being handled by another validator"</i> and access will be denied — choose another mill for now.</li>
+        <li>If the section is locked by <b>yourself</b> (from a previous session), you can still open and continue working as normal.</li>
+        <li><b>Both</b> type validators lock all three types (document, physical, quality) at once, so they can only open a mill if none of the sections are currently locked by another validator.</li>
+        <li><b>Admin can always bypass this lock</b> whenever needed.</li>
+      </ul>
+      <p>Every time a form is opened on a section locked by someone else, a yellow banner will display the name &amp; code of the validator currently handling it, along with the lock creation time and last update.</p>
+      <div class="callout warn"><b>Attention</b>Don't try to circumvent this lock system — if you need access to a mill currently locked by another validator (e.g., because they are on leave), contact Admin to open access.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="form-en">
+    <h2>📝 Validation Form</h2>
+    <p>Fill the form with the following structure. Which sections appear depends on your validator type (see the table in the <a href="#tentang-en">About</a> section).</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">📝</span><span class="s-title">Complete Validation Form structure (sections A–F)</span><span class="chev">▾</span></summary>
+    <div class="acc-body" style="padding-left:22px;">
+
+      <details class="sub teal">
+        <summary>📄 A. Document Validator<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Filled by <b>Administration</b> and <b>Both</b> types. Validator name &amp; certificate number are auto-filled from your profile. Fill in inspection date, method (On-site/Online/Hybrid), and <b>Document Verification Result</b> (Pass / Pass with Notes / Fail / Not Yet).</p>
+          <p>Continue with detailed checklist per document — each rated <i>Present &amp; Valid</i> / <i>Needs Improvement</i> / <i>Not Present</i> (or equivalent status per document type):</p>
+          <div class="pill-grid">
+            <span class="pill">NIB</span><span class="pill">NPWP</span><span class="pill">Deed of Establishment</span><span class="pill">Business License</span>
+            <span class="pill">Phytosanitary</span><span class="pill">ICO Certificate</span><span class="pill">Export Permit (PEB)</span>
+            <span class="pill">FDA Registration</span><span class="pill">Organic Cert</span><span class="pill">Fair Trade Cert</span>
+            <span class="pill">Farmer Contract</span><span class="pill">Declaration Letter</span>
+          </div>
+          <p>End with inspection completion date and brief summary of document inspection results.</p>
+        </div>
+      </details>
+
+      <details class="sub purple">
+        <summary>☕ B. Quality Validator (QGrader / CVA)<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Filled by <b>Bean Quality</b> and <b>Both</b> types. Fill in validation date, cupping method (SCA Standard 5 cups / Indonesian Protocol / Blind Cupping / Virtual Cupping), and overall verification result.</p>
+          <h4 style="margin-top:6px;">Sample details for cupping</h4>
+          <p>Enter <b>number of samples</b> (1–20) — the sample row table (name, process method, harvest year) will auto-adjust to the number.</p>
+          <h4>Score Breakdown per sample</h4>
+          <p>For each sample, fill in SCA score per attribute: <i>Fragrance/Aroma (Dry &amp; Break)</i>, <i>Flavor</i>, <i>Aftertaste</i>, <i>Acidity</i>, <i>Body</i>, <i>Uniformity</i>, <i>Clean Cup</i>, <i>Sweetness</i>, <i>Overall</i>, and total <i>Defect</i>. Total SCA score is calculated automatically once you fill each component.</p>
+        </div>
+      </details>
+
+      <details class="sub blue">
+        <summary>🔧 C. Physical &amp; Process Validator (Q Processing)<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Filled by <b>Processing</b> and <b>Both</b> types. Fill in validation date, inspection method (On-site Visit/Virtual Audit/Hybrid/Third-Party), and overall verification result.</p>
+          <p>Continue with detailed checklist per aspect, each rated <i>Pass</i> / <i>Pass with Notes</i> / <i>Fail</i>:</p>
+          <div class="pill-grid">
+            <span class="pill">Warehouse &amp; Receiving Area</span><span class="pill">Processing Equipment</span>
+            <span class="pill">Processing SOP</span><span class="pill">Drying &amp; Storage</span>
+            <span class="pill">Fermentation &amp; Wet Mill</span><span class="pill">Sorting &amp; Grading</span>
+          </div>
+          <p>Add physical inspection findings notes in the notes column.</p>
+        </div>
+      </details>
+
+      <details class="sub orange">
+        <summary>😊 D. Farmer Satisfaction Survey<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Filled by <b>Administration</b> type. This section records direct interview results with a sample of farmer partners to independently measure their satisfaction &amp; welfare. Fill in number of farmers surveyed, average satisfaction score (scale 1–10), survey method (direct interview/phone-WhatsApp/written questionnaire/focus group), survey date, and summary of farmer feedback or main complaints.</p>
+        </div>
+      </details>
+
+      <details class="sub green">
+        <summary>🌾 F. Welfare Score — Validator Verification (Independent)<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Filled by <b>Processing</b> and <b>Both</b> types. This section consists of two sub-sections:</p>
+          <ul>
+            <li><b>Welfare Score Preview</b> — displays a preview of the welfare score based on data <i>claimed by the processor</i> (price, THR/benefits, SOP, relationship with farmers, etc).</li>
+            <li><b>Welfare Verification</b> — this is where you perform <i>independent</i> verification based on field observations &amp; farmer interviews, confirming (or correcting) claims made by the processor through checklists and multiple choice.</li>
+          </ul>
+          <div class="callout note"><b>Why separated from processor claims</b>The purpose is so that the final Farmer Welfare score seen by buyers truly reflects field conditions, not just one-sided claims from the processor.</div>
+        </div>
+      </details>
+
+      <details class="sub red">
+        <summary>🏆 E. Final Status &amp; Notes<span class="chev">▾</span></summary>
+        <div class="sub-body">
+          <p>Appears for all validator types. Fill in <b>Verification Completion Date</b> and <b>Final Validation Team Notes</b> — summary of overall validation results that will appear to buyers on the Verification tab.</p>
+          <p>The status banner at the top of the modal will automatically change following the combination of results from A, C, and B (see the <a href="#badge-en">Verification Badge Results</a> section for progression details).</p>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+  <div class="section-lede" id="badge-en">
+    <h2>🏅 Verification Badge Results</h2>
+    <p>How mill status &amp; badges are formed from validator work.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🏅</span><span class="s-title">Status progression &amp; quality badges</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <h4>Status banner progression (inside the modal)</h4>
+      <ul class="flow">
+        <li><b>Not Verified</b> — no results yet.</li>
+        <li><b>Document Verified</b> — Document Validator has Passed (with/without notes), other two stages pending.</li>
+        <li><b>Physical Verified</b> — Document &amp; Physical passed, waiting for Quality result.</li>
+        <li><b>Quality Verified</b> — Document &amp; Quality passed, waiting for Physical result.</li>
+        <li><b>QBridge Verified</b> — all three stages (Document, Physical, Quality) have Passed.</li>
+        <li><b>Failed</b> — appears if any of the three stages is given a "Fail" result.</li>
+      </ul>
+      <h4>Quality badges (in table &amp; Buyer Dashboard tab)</h4>
+      <p>Separate from the status above, the system also calculates quality badges based on the number of passed stages (0–3) and independent Farmer Welfare score:</p>
+      <table class="grade-table">
+        <thead><tr><th>Badge</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td><span class="grade-chip" style="background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);color:#fff;">💎 Platinum</span></td><td>3/3 stages passed <b>+</b> Welfare score ≥ 90</td></tr>
+          <tr><td><span class="grade-chip" style="background:#ffd700;color:#7d5e00;">🏆 Gold</span></td><td>3/3 stages passed</td></tr>
+          <tr><td><span class="grade-chip" style="background:#e8e8e8;color:#555;">🥈 Silver</span></td><td>2/3 stages passed</td></tr>
+          <tr><td><span class="grade-chip" style="background:#cd7f32;color:#fff;">🥉 Bronze</span></td><td>1/3 stages passed</td></tr>
+          <tr><td><span class="grade-chip" style="background:#ecf0f1;color:#95a5a6;">⏳ Not Verified</span></td><td>0/3 stages passed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="section-lede" id="tips-en">
+    <h2>💡 Tips &amp; Important Notes</h2>
+    <p>Summary for consistent and accurate validation.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💡</span><span class="s-title">Summary of tips for validators</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <ul>
+        <li>Always complete your <b>Validator Account</b> first — without a profile and appropriate certifications for your type, the system will block access to validation forms.</li>
+        <li>Pay attention to the <b>🔒 lock</b> banner every time you open a mill — if the section you want to work on is already locked by another validator, don't force it, choose another mill or contact Admin.</li>
+        <li>For the most credible results, fill in the <b>Inspection Details</b> (per-item checklist) as completely as possible, not just selecting the final "Pass" result without details — these details are what appear to buyers on the Verification tab.</li>
+        <li>Section <b>F. Welfare Score Verification</b> is intentionally separated from processor claims — fill based on your own field findings, not by copying data already entered by the processor.</li>
+        <li>Always click <b>💾 Save Validation</b> after completing your entries — data is not automatically saved when the modal is simply closed.</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer>This guide is compiled based on the structure &amp; code of <code>validator-dashboard.html</code> — QBridge Verified Producer Registry.</footer>
+</div>
+
+</div>
+
+<script>
+  // Language toggle functionality
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const targetLang = this.dataset.target;
+
+      // Update buttons
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+
+      // Update content
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        el.classList.remove('active');
+      });
+      document.querySelector('[data-lang="' + targetLang + '"]').classList.add('active');
+
+      // Update html lang attribute
+      document.documentElement.lang = targetLang;
+    });
+  });
+
+  // Expand/Collapse functions
+  function expandAll(lang) {
+    document.querySelectorAll('[data-lang="' + lang + '"] details').forEach(function(d){ d.open = true; });
+  }
+  function collapseAll(lang) {
+    document.querySelectorAll('[data-lang="' + lang + '"] details.acc').forEach(function(d){ d.open = false; });
+  }
+
+  // TOC click handlers
+  document.querySelectorAll('#toc-id a, #toc-en a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var id = a.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if(!target) return;
+      var next = target.nextElementSibling;
+      if(next && next.tagName === 'DETAILS'){ next.open = true; }
+      target.scrollIntoView({behavior: 'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>

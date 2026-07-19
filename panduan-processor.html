@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QBridge Processor & Farm Profile Guide | Panduan Profil Processor & Kebun</title>
+<style>
+  :root{--primary:#1f4a20; --primary2:#2c5f2d; --primary3:#4a7d2f; --leaf:#97bc62; --accent:#d4a373; --bg:#f6f8f3; --card:#ffffff; --line:#e2e8dc; --text:#26301f; --muted:#6c7a63; --red:#c0392b; --radius:16px;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.62;}
+  a{color:var(--primary3);}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 90px;}
+  .lang-toggle{position:fixed;top:20px;right:20px;z-index:1000;display:flex;gap:0;background:var(--card);border-radius:30px;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden;border:1px solid var(--line);}
+  .lang-toggle button{border:none;background:transparent;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;color:var(--muted);}
+  .lang-toggle button.active{background:var(--primary2);color:#fff;}
+  .lang-toggle button:hover:not(.active){background:var(--bg);color:var(--text);}
+  .hero{background:linear-gradient(135deg,#173b18 0%,var(--primary2) 55%,var(--primary3) 100%);color:#fff;padding:46px 20px 54px;position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(212,163,115,.32),transparent 70%);}
+  .hero::before{content:"";position:absolute;left:-40px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(151,188,98,.28),transparent 70%);}
+  .hero-inner{max-width:960px;margin:0 auto;position:relative;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);padding:6px 14px;border-radius:30px;font-size:12.5px;font-weight:600;}
+  .eyebrow b{color:#e9c99a;}
+  .hero h1{font-size:clamp(26px,4vw,36px);margin:18px 0 10px;font-weight:800;letter-spacing:-.3px;}
+  .hero p{max-width:660px;color:#dbe8d2;font-size:15.5px;margin:0;}
+  .hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:12.5px;color:#b7c9ac;}
+  .toc-card{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(20,30,10,.10);padding:20px 22px;margin-top:-30px;position:relative;z-index:3;}
+  .toc-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px;}
+  .toc-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .toc-list a{font-size:13px;font-weight:600;color:var(--primary2);background:#eef4e8;border:1px solid var(--line);padding:7px 13px;border-radius:20px;text-decoration:none;transition:.15s;}
+  .toc-list a:hover{background:var(--primary2);color:#fff;border-color:var(--primary2);}
+  .controls{display:flex;gap:10px;margin-top:16px;}
+  .controls button{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--primary2);padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s;}
+  .controls button:hover{background:var(--primary2);color:#fff;border-color:var(--primary2);}
+  .section-lede{margin:40px 0 16px;}
+  .section-lede h2{font-size:20px;margin:0 0 4px;}
+  .section-lede p{color:var(--muted);font-size:14px;margin:0;}
+  .tab-block{background:linear-gradient(180deg,#eef4e8,#f6f8f3);border:1px solid var(--line);border-radius:20px;padding:22px 22px 8px;margin-bottom:34px;}
+  .tab-block-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+  .tab-num{width:30px;height:30px;border-radius:50%;background:var(--primary2);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .tab-block-head h3{margin:0;font-size:18px;}
+  .tab-block>.tab-desc{color:var(--muted);font-size:13.6px;margin:4px 0 16px 42px;}
+  details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,30,10,.05);overflow:hidden;scroll-margin-top:20px;}
+  details.acc[open]{box-shadow:0 12px 28px rgba(20,30,10,.09);}
+  details.acc>summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;color:var(--primary2);}
+  details.acc>summary::-webkit-details-marker{display:none;}
+  .s-ico{font-size:18px;flex:0 0 auto;}
+  .s-title{flex:1;}
+  .s-badge{font-size:10.3px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:4px 9px;border-radius:20px;flex:0 0 auto;white-space:nowrap;}
+  .s-badge.wajib{background:#fdecea;color:#c0392b;}
+  .s-badge.opsional{background:#eef1f4;color:#7f8c8d;}
+  .s-badge.auto{background:#e8f0fb;color:#2471a3;}
+  .s-badge.readonly{background:#f4ecf7;color:#7d3c98;}
+  .s-badge.export{background:#fff4e0;color:#b9770e;}
+  .chev{flex:0 0 auto;color:var(--muted);transition:transform .25s ease;font-size:13px;}
+  details.acc[open] .chev{transform:rotate(180deg);}
+  .acc-body{padding:2px 22px 22px 50px;font-size:14.1px;}
+  .acc-body p{margin:0 0 12px;}
+  .acc-body ul{margin:0 0 12px;padding-left:19px;}
+  .acc-body li{margin-bottom:6px;}
+  .acc-body h4{font-size:13.3px;margin:16px 0 8px;color:var(--primary2);}
+  .callout{border-radius:10px;padding:12px 14px;font-size:13.2px;margin:10px 0;border:1px solid transparent;}
+  .callout b{display:block;font-size:11.3px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
+  .callout.tip{background:#eef7e6;border-color:#cde6bb;color:#2e5d1a;}
+  .callout.warn{background:#fff8e8;border-color:#f6e3ab;color:#8a5a05;}
+  .callout.note{background:#eef4fb;border-color:#cfe0f2;color:#245786;}
+  .callout.export{background:#fdf1ec;border-color:#f4d3c4;color:#a34a1f;}
+  .pill-grid{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px;}
+  .pill{background:#fff;border:1px solid var(--line);padding:5px 11px;border-radius:20px;font-size:12.1px;color:var(--primary2);font-weight:600;}
+  .kv{display:grid;grid-template-columns:190px 1fr;gap:4px 14px;font-size:13.2px;margin:8px 0 14px;}
+  .kv dt{color:var(--muted);font-weight:600;}
+  .kv dd{margin:0;}
+  .flow{counter-reset:step;margin:8px 0 12px;padding:0;list-style:none;}
+  .flow li{counter-increment:step;position:relative;padding-left:30px;margin-bottom:9px;}
+  .flow li::before{content:counter(step);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--primary3);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:50px;padding-top:22px;border-top:1px solid var(--line);}
+  [data-lang]{display:none;}
+  [data-lang].active{display:block;}
+  @media(max-width:600px){.acc-body{padding-left:20px;}.tab-block{padding:18px 14px 6px;}.tab-block>.tab-desc{margin-left:0;}.kv{grid-template-columns:1fr;}.lang-toggle{top:10px;right:10px;}.lang-toggle button{padding:6px 12px;font-size:12px;}}
+</style>
+</head>
+<body>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" data-target="id">🇮🇩 ID</button>
+  <button class="lang-btn" data-target="en">🇬🇧 EN</button>
+</div>
+
+<!-- INDONESIAN VERSION -->
+<div data-lang="id" class="active">
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">🌱 <b>Q.co</b> · Panduan Pengguna</span>
+    <h1>Profil Processor &amp; Kebun Kopi</h1>
+    <p>Panduan lengkap untuk pemilik mill/processor kopi dalam mengisi formulir registrasi QBridge — mulai dari fasilitas, peralatan, SOP, kesejahteraan petani, profil kebun, hingga dokumen ekspor.</p>
+    <div class="meta">
+      <span>📄 Berkas rujukan: <code>processor.html</code></span>
+      <span>👤 Untuk peran: Processor / Pemilik Mill</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toc-card">
+    <div class="toc-title">Lompat ke bagian</div>
+    <div class="toc-list" id="toc-id">
+      <a href="#tentang-id">Tentang formulir ini</a>
+      <a href="#navigasi-id">5 tab &amp; progress</a>
+      <a href="#tab-processor-id">Tab 1 · Profil Processor</a>
+      <a href="#tab-kebun-id">Tab 2 · Profil Kebun</a>
+      <a href="#tab-dokumen-id">Tab 3 · Dokumen</a>
+      <a href="#tab-company-id">Tab 4 · Company Profile</a>
+      <a href="#tab-kalkulator-id">Tab 5 · Kalkulator</a>
+      <a href="#simpan-id">Simpan &amp; backup</a>
+      <a href="#akun-id">Account profile</a>
+      <a href="#tips-id">Tips penting</a>
+    </div>
+    <div class="controls">
+      <button onclick="expandAll('id')" type="button">⬇️ Buka semua bagian</button>
+      <button onclick="collapseAll('id')" type="button">⬆️ Tutup semua bagian</button>
+    </div>
+  </div>
+
+  <div class="section-lede" id="tentang-id">
+    <h2>🧭 Mulai di sini</h2>
+    <p>Gambaran umum sebelum mengisi formulir.</p>
+  </div>
+
+  <details class="acc" open>
+    <summary><span class="s-ico">🧭</span><span class="s-title">Tentang Formulir Profil Processor &amp; Kebun Kopi</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Halaman ini adalah tempat pemilik mill/wet mill/koperasi mendaftarkan profil lengkap fasilitasnya ke QBridge, sekaligus profil kebun-kebun sumber cherry-nya. Data yang Anda isi di sini akan:</p>
+      <ul>
+        <li>Diperiksa oleh tim <b>Validator</b> (dokumen, fisik &amp; proses, kualitas) sebelum mill Anda tampil di <b>Buyer Dashboard</b>;</li>
+        <li>Menjadi dasar perhitungan <b>skor Farmer Welfare</b> dan <b>Origin Story</b> otomatis;</li>
+        <li>Menjadi sumber data untuk <b>Company Profile</b> dan <b>Kalkulator FOB/Landed Cost</b> setelah kelengkapan tertentu tercapai.</li>
+      </ul>
+      <h4>Membuat mill baru vs. mengedit mill yang sudah ada</h4>
+      <p>Di atas formulir terdapat dropdown <b>📂 Mill Anda</b>. Pilih <i>"-- Buat Mill Baru (Form Kosong) --"</i> untuk mendaftarkan mill baru, atau pilih salah satu mill yang sudah pernah Anda simpan untuk melanjutkan/mengedit datanya. Dropdown ini hanya menampilkan mill yang dibuat oleh akun Anda sendiri.</p>
+      <div class="callout tip"><b>Tips</b>Data yang sedang diketik akan tersimpan otomatis sebagai draft (auto-save) secara berkala, sehingga jika Anda berpindah tab atau koneksi terputus sesaat, isian tidak langsung hilang. Tetap disarankan menekan tombol <b>💾 Simpan</b> setelah selesai mengisi tiap tab.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="navigasi-id">
+    <h2>🗂️ 5 Tab Utama &amp; Progress Bar</h2>
+    <p>Struktur navigasi formulir dan indikator kelengkapan data.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🗂️</span><span class="s-title">Struktur 5 tab &amp; progress bar</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Formulir terbagi menjadi lima tab yang bisa diakses lewat tombol di bagian atas halaman:</p>
+      <div class="pill-grid">
+        <span class="pill">🏭 Profil Processor</span><span class="pill">🌱 Profil Kebun</span>
+        <span class="pill">📋 Dokumen</span><span class="pill">🏢 Company Profile</span><span class="pill">☕ Kalkulator</span>
+      </div>
+      <p>Di bawah tombol tab, ada <b>Progress Bar</b> yang melacak tiga hal: persentase field data yang terisi, jumlah foto yang sudah diunggah, dan progres keseluruhan (%). Progress ini membantu Anda memantau seberapa lengkap profil sebelum diserahkan ke Validator.</p>
+      <h4>Syarat membuka Tab 4 (Company Profile) dan Tab 5 (Kalkulator)</h4>
+      <div class="kv">
+        <dt>🏢 Company Profile</dt><dd>Terbuka setelah Profil Processor ≥ 50%, foto profil sudah diunggah, dan Profil Kebun ≥ 50%.</dd>
+        <dt>☕ Kalkulator</dt><dd>Terbuka setelah Profil Processor 100% <i>dan</i> Profil Kebun 100%.</dd>
+      </div>
+      <div class="callout note"><b>Kenapa dibatasi?</b>Company Profile adalah ringkasan yang akan dilihat calon buyer, dan Kalkulator memerlukan data lengkap agar perhitungan FOB/landed cost akurat — karena itu keduanya baru aktif setelah data inti terisi memadai.</div>
+    </div>
+  </details>
+
+  <div class="tab-block" id="tab-processor-id">
+    <div class="tab-block-head"><span class="tab-num">1</span><h3>🏭 Profil Processor</h3></div>
+    <p class="tab-desc">Registrasi fasilitas, peralatan, SDM, dan SOP processing mill Anda — 11 bagian di bawah ini muncul berurutan dalam satu tab.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">📋</span><span class="s-title">1. Identitas Processor</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Data dasar identitas mill: <b>Region</b> (wajib, menentukan filter wilayah di Buyer Dashboard), nama processor/wet mill, nama resmi badan usaha, nomor izin/NIB/AHU, tahun berdiri, alamat lengkap, dan koordinat GPS.</p>
+        <div class="callout warn"><b>Wajib diisi</b>Field <b>Region</b> dan <b>Nama Processor</b> ditandai wajib dengan garis merah — formulir tidak akan tersimpan tanpa keduanya.</div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">👤</span><span class="s-title">2. Penanggung Jawab (Biodata)</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Nama lengkap, jabatan (Direktur/Manager/Ketua Koperasi/dsb.), sertifikasi keahlian yang dimiliki (Q Grader/CVA, QP1, QP2, atau lainnya), nomor telepon dan email penanggung jawab.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🏚️</span><span class="s-title">3. Fasilitas Gudang &amp; Rambang</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Dua kelompok data: <b>Gudang</b> (kapasitas total, material lantai, ventilasi, sistem suhu, target suhu &amp; RH green bean) dan <b>Rambang / area penerimaan cherry</b> (ukuran, material, kapasitas, drainase, alat timbang, serta apakah lokasi rambang sama dengan lokasi fermentasi).</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🧪</span><span class="s-title">3.5. Fasilitas Fermentasi &amp; Wet Mill Detail</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Jumlah dan kapasitas tangki fermentasi, material tangki, sistem sirkulasi air, total kapasitas wet mill per hari. Jika Anda menjawab "Ya" pada <i>Apakah memiliki Drying Beds?</i>, bagian detail drying bed (jumlah, tipe, kapasitas per bed, tinggi dari tanah, material, atap/paranet) akan otomatis terbuka.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">⚙️</span><span class="s-title">4. Peralatan Processing</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Kartu-kartu peralatan (Pulper/Depulper dan mesin lain sejenis) — untuk tiap peralatan, jawab dulu apakah mill Anda memilikinya; jika "Ya", detail seperti jenis, merek/model, kapasitas (kg/jam), jumlah unit, dan tahun pembelian akan muncul untuk diisi.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📊</span><span class="s-title">4.5. Data Quality &amp; Traceability</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Terbagi tiga bagian:</p>
+        <ul>
+          <li><b>Traceability &amp; Lot Management</b> — format lot code dan deskripsi alur chain of custody (Farm → Collection Point → Wet Mill → Dry Mill → Export).</li>
+          <li><b>Physical Quality Standards</b> — target moisture content, screen size dominan, target defect, density, water activity, dan standar grade akhir.</li>
+          <li><b>Cupping Score History</b> — tabel riwayat skor cupping per tahun panen &amp; metode proses. Klik <b>+ Tambah Data Cupping</b> untuk menambah baris.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">☀️</span><span class="s-title">5. Fasilitas Jemur (Drying)</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Pilih <b>Tipe Jemur Utama</b> (Floor Drying, Raised Bed, Greenhouse, Mechanical/Rotary Dryer, atau kombinasi) — sub-bagian detail yang relevan (material lantai, cover hujan, sistem turning untuk Floor Drying; atau spesifikasi rak untuk Raised Bed, dsb.) akan tampil menyesuaikan pilihan Anda, di samping data kapasitas total dan jumlah unit/bed.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📜</span><span class="s-title">6. SOP (Standard Operating Procedure)</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Bagian terpanjang — mendokumentasikan alur kerja processing dari ujung ke ujung dalam lima sub-alur berurutan:</p>
+        <ul class="flow">
+          <li><b>A. Penerimaan Cherry (Receiving)</b> — sumber pembelian, metode timbang, cara pembayaran, batas waktu cherry sampai rambang, seleksi cherry.</li>
+          <li><b>B. Proses Pengolahan (Processing Protocol)</b> — centang metode processing yang diterapkan mill (Wet Hulled, Washed, Honey, Natural, Wine, Experimental, dll). Untuk tiap metode yang dicentang, kolom deskripsi protokol detail akan muncul otomatis untuk diisi.</li>
+          <li><b>C. SOP Jemur (Drying SOP)</b> — target MC akhir, frekuensi pembalikan, proteksi hujan, resting/conditioning sebelum hulling.</li>
+          <li><b>D. SOP Dry Mill &amp; Sorting</b> — MC sebelum hulling, urutan sorting, standar defect akhir, protokol anti cross-contamination.</li>
+          <li><b>E. SOP Packaging &amp; Storage</b> — jenis kemasan green bean, labeling &amp; lot code, cara penyimpanan di gudang.</li>
+        </ul>
+        <div class="callout tip"><b>Tips</b>Isi sub-bagian B (metode processing) sedetail mungkin — data ini yang paling sering diverifikasi langsung oleh Validator Fisik &amp; Proses saat kunjungan lapangan.</div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🌾</span><span class="s-title">6.5. Farmer Welfare &amp; Supply Chain Ethics</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Bagian ini menjadi dasar perhitungan skor <b>Farmer Welfare</b> yang tampil ke buyer. Mulai dengan memilih jenis cherry yang diterima mill (Arabica/Robusta/Keduanya) — form harga akan menyesuaikan otomatis.</p>
+        <ul>
+          <li><b>Price Transparency</b> — harga cherry yang dipublikasikan vs. harga aktual yang dibayar, premium grade A, dan berapa hari sebelum panen harga diumumkan. Isi terpisah untuk Arabica dan/atau Robusta sesuai pilihan di atas.</li>
+          <li><b>THR &amp; Tunjangan</b> — apakah petani mitra menerima THR dan tunjangan lain (medical, housing, transport, dsb).</li>
+          <li><b>Payment &amp; Contract</b> — rata-rata kecepatan pembayaran, metode pembayaran, apakah lewat rekening bank, frekuensi pelatihan petani, persentase petani dengan kontrak tertulis, hingga apakah kontrak disimpan digital oleh QBridge.</li>
+          <li><b>Hubungan dengan Petani</b> — daftar centang pernyataan (kasbon, dukungan, pelatihan teknis, bantuan finansial, program inklusi perempuan, dll) yang menggambarkan hubungan mill dengan petani mitranya secara jujur.</li>
+        </ul>
+        <div class="callout note"><b>Perlu diketahui</b>Data pada bagian ini akan diverifikasi ulang secara independen oleh Validator Fisik &amp; Proses lewat observasi lapangan dan wawancara petani — isilah dengan akurat karena ketidaksesuaian dapat memengaruhi hasil verifikasi.</div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">👷</span><span class="s-title">7. Tenaga Kerja Processor (per Fungsi)</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Total pekerja tetap, buruh harian saat peak &amp; low season, serta apakah menggunakan pihak ketiga (outsource). Lengkapi juga tabel rekap tenaga kerja per fungsi/tugas — klik <b>+ Tambah Fungsi</b> untuk menambah baris, isi jumlah orang, klasifikasi SDM, sistem pembayaran, dan catatan.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📖</span><span class="s-title">11. Origin Story &amp; Geographical Indication</span><span class="s-badge opsional">Opsional</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Jika mill memiliki Indikasi Geografis (GI) resmi, isi nama GI, nomor registrasi, dan status autentikasi blockchain. Tulis juga narasi singkat asal-usul kebun/mill, lalu pilih apakah QBridge boleh membuat narasi otomatis dari data terverifikasi atau Anda ingin menulisnya sendiri. Unggah foto profil, foto proses panen, foto peralatan/fasilitas, dan tautan video profil (YouTube/Vimeo) di bagian ini.</p>
+        <div class="callout tip"><b>Tips</b>Foto berkualitas baik di bagian ini langsung dipakai di tab <b>Processor Profile</b> pada Buyer Dashboard — jadi ini kesempatan Anda "berjualan" cerita mill ke calon buyer internasional.</div>
+      </div>
+    </details>
+
+    <div style="margin:6px 0 20px;font-size:13.3px;color:var(--muted);">Setelah semua bagian di atas terisi, klik tombol <b>💾 Simpan Form Processor</b> di bagian bawah tab untuk menyimpan.</div>
+  </div>
+
+  <div class="tab-block" id="tab-kebun-id">
+    <div class="tab-block-head"><span class="tab-num">2</span><h3>🌱 Profil Kebun</h3></div>
+    <p class="tab-desc">Registrasi multi-sumber kebun kopi dan data produksinya. Satu mill bisa mendaftarkan hingga <b>50 kebun sumber</b> sekaligus, masing-masing dengan formulir 4 bagian yang sama.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">📊</span><span class="s-title">Cara kerja: menambah beberapa kebun sekaligus</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Klik <b>+ Tambah 1 Kebun</b> untuk menambah kartu "Kebun Sumber" baru — setiap kartu adalah unit kebun terpisah dengan formulirnya sendiri (bisa dihapus dengan tombol 🗑️ Hapus pada kartu tersebut). Jika mill Anda hanya bersumber dari satu kelompok tani besar, biasanya cukup satu kartu kebun yang mewakili keseluruhan kelompok.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📋</span><span class="s-title">1. Identitas Pemilik / Kelompok</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Pilih <b>Bentuk Kelembagaan</b> terlebih dahulu — form detail yang muncul akan menyesuaikan otomatis dengan pilihan Anda:</p>
+        <div class="pill-grid">
+          <span class="pill">Petani Perorangan</span><span class="pill">Kelompok Tani/Gapoktan</span><span class="pill">Koperasi Produsen</span>
+          <span class="pill">CV/PT/Perusahaan</span><span class="pill">Plasma/Kemitraan</span><span class="pill">BUMDes/Lembaga Desa</span><span class="pill">Organisasi Lainnya</span>
+        </div>
+        <ul>
+          <li><b>Petani Perorangan</b> — jumlah petani, rata-rata status kepemilikan lahan, luas lahan rata-rata, pengalaman bertani.</li>
+          <li><b>Kelompok Tani</b> — nama kelompok, nomor SK, struktur pengurus, jumlah anggota (total &amp; aktif), plus tabel daftar anggota utama (nama, NIK, luas lahan, varietas, kontak).</li>
+          <li><b>Koperasi</b> — nama, badan hukum, pengurus (ketua/sekretaris/bendahara/manajer operasional), jumlah anggota, apakah punya wet mill sendiri.</li>
+          <li><b>CV/PT</b> — nama perusahaan, NPWP, NIB, direktur, total luas kebun, status kebun sendiri/plasma.</li>
+          <li><b>Plasma/Kemitraan</b> — nama inti dan kelompok plasma, jumlah petani plasma, sistem kemitraan (bagi hasil/harga tetap/dst).</li>
+          <li><b>BUMDes</b> — nama BUMDes, desa, kepala desa, jumlah petani.</li>
+          <li><b>Organisasi Lainnya</b> — untuk NGO/yayasan/komunitas/asosiasi yang menaungi kebun.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🗺️</span><span class="s-title">2. Lokasi dan Spesifikasi Kebun Utama</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Alamat lengkap kebun (desa, kecamatan, kabupaten, provinsi) beserta spesifikasi lokasi lainnya seperti ketinggian dan koordinat.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🌳</span><span class="s-title">3. Karakteristik Kebun</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Varietas utama &amp; tambahan, jumlah pohon produktif/belum produktif, rentang usia pohon, jarak tanam, tingkat naungan (shade), sistem tanam (monokultur/agroforestri/dst), praktik pemupukan &amp; pestisida, serta sertifikasi kebun (Organic, Fairtrade, Rainforest Alliance, 4C, Bird Friendly, dll — bisa pilih lebih dari satu).</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🍒</span><span class="s-title">4. Produksi Cherry</span><span class="s-badge wajib">Wajib</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Musim panen utama dan fly crop (rentang bulan), yield per pohon, metode &amp; frekuensi petik, jumlah dan asal buruh panen. Lengkapi juga tabel <b>Riwayat Produksi (3 Tahun)</b> — wajib diisi minimal untuk satu tahun terakhir, mencakup jumlah produksi, yield per hektar, dan faktor yang memengaruhi (mis. El Nino).</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🌾</span><span class="s-title">Data Petani Mitra (Agregat dari Semua Kebun)</span><span class="s-badge auto">Otomatis</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Bagian ini <b>terisi otomatis</b> — QBridge menjumlahkan data jumlah petani, total luas area, dan produksi tahun terakhir dari semua kartu kebun yang Anda input di atas. Anda tidak perlu mengisi apa pun di sini secara manual; cukup pastikan data di tiap kartu kebun sudah benar.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="tab-block" id="tab-dokumen-id">
+    <div class="tab-block-head"><span class="tab-num">3</span><h3>📋 Dokumen, Sertifikasi &amp; Export</h3></div>
+    <p class="tab-desc">Kelengkapan legalitas, sertifikasi, kesiapan ekspor, dan syarat trade finance.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">📎</span><span class="s-title">8. Dokumen &amp; Sertifikasi</span><span class="s-badge opsional">Opsional</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>NPWP badan usaha, NIB, SIUP/TDP, sertifikasi proses (Organic, Fairtrade, Rainforest Alliance, 4C, JAS, EU Organic, ISO 22000, dll), status SKDU dan izin lingkungan (AMDAL/UKL-UPL), serta unggah foto gudang/mill dan foto peralatan.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📦</span><span class="s-title">9. Dokumen Export (Persyaratan Ekspor)</span><span class="s-badge export">Wajib untuk Export</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Untuk masing-masing dari empat dokumen ekspor kunci — <b>FDA</b>, <b>Phytosanitary</b>, <b>SKA/COC (Certificate of Origin)</b>, dan <b>COA (Certificate of Analysis)</b> — Anda akan ditanya apakah sudah memilikinya sendiri. Jika belum, akan muncul opsi lanjutan:</p>
+        <ul>
+          <li>Untuk <b>FDA</b>: pilih apakah akan mengurus sendiri atau diwakilkan ke QBridge.</li>
+          <li>Untuk <b>Phytosanitary</b>, <b>SKA/COC</b>, dan <b>COA</b>: akan tampil informasi bahwa <b>QBridge akan membantu</b> mengurus dokumen tersebut ke instansi terkait (Badan Karantina Indonesia untuk Phytosanitary; Disperindag/IPSKA untuk SKA/COC).</li>
+        </ul>
+        <div class="callout export"><b>Kenapa penting</b>Keempat dokumen ini adalah syarat legal untuk mengekspor kopi dari Indonesia dan menjadi salah satu fokus utama pemeriksaan Validator Dokumen.</div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📊</span><span class="s-title">9.4. Status Validasi QBridge</span><span class="s-badge readonly">Read-Only</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Bagian ini hanya menampilkan (tidak bisa diedit) status verifikasi mill Anda saat ini. Sebelum ada hasil verifikasi, akan tampil penjelasan tiga tahap proses validasi QBridge:</p>
+        <ul class="flow">
+          <li><b>Tahap 1 — Dokumen:</b> pemeriksaan legalitas, dokumen ekspor, sertifikasi, dan kontrak.</li>
+          <li><b>Tahap 2 — Fisik &amp; Proses:</b> inspeksi fasilitas, peralatan, dan SOP processing (oleh validator Q Processing).</li>
+          <li><b>Tahap 3 — Quality:</b> cupping dan penilaian kualitas oleh QGrader/CVA.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📑</span><span class="s-title">9.5. Detail Dokumen Export &amp; Customs</span><span class="s-badge export">Wajib untuk Export</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Diisi apabila sudah terjadi transaksi ekspor — data nomor, status, dan tanggal untuk setiap dokumen:</p>
+        <div class="kv">
+          <dt>🌿 Phytosanitary</dt><dd>Nomor, status (VALID/PENDING/EXPIRED/BELUM ADA), pelabuhan penerbitan, tanggal inspeksi &amp; masa berlaku, additional declaration.</dd>
+          <dt>📄 ICO Certificate of Origin</dt><dd>Nomor, status (VERIFIED/PENDING/EXPIRED), tanggal penerbitan, kecocokan dengan database ICO.</dd>
+          <dt>📋 Export Permit (PEB)</dt><dd>Nomor, status (ACTIVE/PENDING/EXPIRED), masa berlaku, hasil verifikasi Bea Cukai, tanggal pengiriman ekspor terakhir.</dd>
+          <dt>🏛️ FDA &amp; US Compliance</dt><dd>Nomor registrasi fasilitas FDA, kode HTS default (mis. 0901.11.00 untuk Green Coffee), ketersediaan Hazard Analysis, riwayat tindakan korektif, tanggal re-evaluasi FSVP berikutnya.</dd>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">💰</span><span class="s-title">10. Trade Finance &amp; Payment Terms</span><span class="s-badge opsional">Opsional</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Kesediaan mill menerima skema pembayaran yang lebih aman bagi buyer: escrow service, installment plan (30% deposit | 40% saat kirim | 30% saat tiba), letter of credit (LC at sight), dan currency hedge. Isi juga referensi harga FOB ($/lb) dan bank partner untuk LC/trade finance.</p>
+      </div>
+    </details>
+
+    <div style="margin:6px 0 20px;font-size:13.3px;color:var(--muted);">Tekan tombol <b>💾 Simpan Semua Data</b> di bagian bawah tab ini untuk menyimpan seluruh isian Tab Dokumen.</div>
+  </div>
+
+  <div class="tab-block" id="tab-company-id">
+    <div class="tab-block-head"><span class="tab-num">4</span><h3>🏢 Company Profile</h3></div>
+    <p class="tab-desc">Tampilan ringkasan mill Anda yang akan dilihat oleh calon buyer.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">🏢</span><span class="s-title">Apa yang tampil di Company Profile</span><span class="s-badge readonly">Read-Only</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Tab ini secara otomatis menyusun ringkasan profil mill Anda dari data yang sudah diisi di Tab 1–3: <b>Mill Identity</b>, <b>Facility &amp; Processing</b>, <b>Quality</b>, dan <b>Dokumen &amp; Sertifikasi</b> — semuanya ditampilkan sebagai kartu ringkasan read-only.</p>
+        <p>Jika Anda belum memilih/menyimpan mill, tab ini akan menampilkan ajakan untuk membuat mill baru terlebih dahulu di Tab 1. Setelah mill dipilih dan syarat kelengkapan minimal terpenuhi (lihat bagian <a href="#navigasi-id">5 Tab &amp; Progress</a>), tersedia tombol <b>🔗 Buka Halaman Processor Profile (Full View)</b> untuk melihat tampilan lengkap profil di halaman terpisah — inilah tampilan yang kurang lebih akan dilihat buyer.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="tab-block" id="tab-kalkulator-id">
+    <div class="tab-block-head"><span class="tab-num">5</span><h3>☕ Kalkulator</h3></div>
+    <p class="tab-desc">Kalkulator FOB &amp; Landed Cost otomatis.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">☕</span><span class="s-title">Kalkulator FOB &amp; Landed Cost</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Tab ini menampilkan kalkulator terpisah yang membantu Anda mengetahui harga pasar dunia terkini (dikonversi ke Kg dan Rupiah, termasuk nilai kurs dolar terkini), serta menghitung FOB otomatis dan komponen biaya ekspor lainnya. Kalkulator baru terbuka setelah Profil Processor dan Profil Kebun masing-masing mencapai 100%.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="section-lede" id="simpan-id">
+    <h2>💾 Simpan, Auto-Save &amp; Backup</h2>
+    <p>Perkakas global yang tersedia di semua tab.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💾</span><span class="s-title">Action bar global (tersedia di semua tab)</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <div class="kv">
+        <dt>💾 Export Backup</dt><dd>Mengunduh seluruh data mill Anda sebagai file cadangan.</dd>
+        <dt>📁 Import Backup</dt><dd>Memuat kembali file cadangan yang pernah diunduh — berguna untuk memindahkan data ke perangkat lain.</dd>
+        <dt>☁️ Sync All to Cloud</dt><dd>Menyinkronkan seluruh mill milik Anda ke penyimpanan cloud QBridge, agar dapat diakses dari perangkat/browser berbeda selama Anda login dengan akun yang sama.</dd>
+        <dt>📋 Export Data</dt><dd>Mengekspor ringkasan data mill dalam format terpisah untuk keperluan lain.</dd>
+        <dt>🖨️ Print / PDF</dt><dd>Mencetak atau menyimpan tampilan formulir sebagai PDF lewat dialog print browser.</dd>
+      </div>
+      <div class="callout tip"><b>Tips</b>Selalu jalankan <b>☁️ Sync All to Cloud</b> setelah menyimpan perubahan penting, terutama bila Anda berencana membuka formulir ini dari perangkat lain atau khawatir kehilangan data browser lokal.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="akun-id">
+    <h2>👤 Account Profile</h2>
+    <p>Data identitas login dan kontak perusahaan Anda.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">👤</span><span class="s-title">Mengisi Account Profile</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Buka lewat tombol <b>👤 Account</b> di pojok kanan atas. Modal ini menampilkan dua bagian:</p>
+      <ul>
+        <li><b>Data Login (Read-Only)</b> — nama, email, role/jabatan, departemen, NIP/ID, dan tanggal bergabung; terisi otomatis dari akun yang Anda pakai untuk login dan tidak bisa diubah di sini.</li>
+        <li><b>Edit Profil</b> — Company Name, Contact Person, Email, Phone/WhatsApp, Region, dan Full Address perusahaan Anda. Field bertanda bintang (*) wajib diisi sebelum bisa disimpan.</li>
+      </ul>
+      <p>Klik <b>💾 Save Profile</b> untuk menyimpan. Sebuah <b>Processor ID</b> unik (format <code>QPR-...</code>) akan dibuat otomatis pada penyimpanan pertama sebagai identitas permanen akun processor Anda di sistem QBridge.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="tips-id">
+    <h2>💡 Tips &amp; Hal Penting</h2>
+    <p>Rangkuman agar proses pengisian dan verifikasi berjalan lancar.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💡</span><span class="s-title">Ringkasan tips pengisian formulir</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <ul>
+        <li>Isi <b>Tab 1 (Profil Processor)</b> dan <b>Tab 2 (Profil Kebun)</b> sampai tuntas terlebih dahulu — keduanya adalah prasyarat untuk membuka Company Profile dan Kalkulator.</li>
+        <li>Jujur dan konsisten dalam mengisi bagian <b>6.5 Farmer Welfare</b> — data ini akan dicek ulang secara independen oleh Validator lewat kunjungan lapangan dan wawancara petani; ketidaksesuaian dapat menurunkan hasil verifikasi.</li>
+        <li>Unggah foto secepatnya di bagian <b>11. Origin Story</b> dan <b>8. Dokumen &amp; Sertifikasi</b> — beberapa syarat pembukaan tab lain bergantung pada foto profil yang sudah diunggah.</li>
+        <li>Untuk mempercepat ekspor, lengkapi <b>Tab 3 (Dokumen)</b> khususnya bagian 9 dan 9.5 sebelum ada permintaan buyer, sehingga saat transaksi terjadi Anda tinggal memperbarui statusnya.</li>
+        <li>Gunakan <b>☁️ Sync All to Cloud</b> secara rutin agar data Anda tidak hilang jika membersihkan cache browser atau berganti perangkat.</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer>Panduan ini disusun berdasarkan struktur &amp; kode <code>processor.html</code> — Q.co Traceability System.</footer>
+</div>
+
+</div>
+
+<!-- ENGLISH VERSION -->
+<div data-lang="en">
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">🌱 <b>Q.co</b> · User Guide</span>
+    <h1>Processor &amp; Coffee Farm Profile</h1>
+    <p>Complete guide for coffee mill/processor owners in filling out the QBridge registration form — from facilities, equipment, SOPs, farmer welfare, farm profiles, to export documents.</p>
+    <div class="meta">
+      <span>📄 Reference file: <code>processor.html</code></span>
+      <span>👤 For role: Processor / Mill Owner</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toc-card">
+    <div class="toc-title">Jump to section</div>
+    <div class="toc-list" id="toc-en">
+      <a href="#tentang-en">About this form</a>
+      <a href="#navigasi-en">5 tabs &amp; progress</a>
+      <a href="#tab-processor-en">Tab 1 · Processor Profile</a>
+      <a href="#tab-kebun-en">Tab 2 · Farm Profile</a>
+      <a href="#tab-dokumen-en">Tab 3 · Documents</a>
+      <a href="#tab-company-en">Tab 4 · Company Profile</a>
+      <a href="#tab-kalkulator-en">Tab 5 · Calculator</a>
+      <a href="#simpan-en">Save &amp; backup</a>
+      <a href="#akun-en">Account profile</a>
+      <a href="#tips-en">Important tips</a>
+    </div>
+    <div class="controls">
+      <button onclick="expandAll('en')" type="button">⬇️ Expand all sections</button>
+      <button onclick="collapseAll('en')" type="button">⬆️ Collapse all sections</button>
+    </div>
+  </div>
+
+  <div class="section-lede" id="tentang-en">
+    <h2>🧭 Start here</h2>
+    <p>General overview before filling out the form.</p>
+  </div>
+
+  <details class="acc" open>
+    <summary><span class="s-ico">🧭</span><span class="s-title">About the Processor &amp; Coffee Farm Profile Form</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>This page is where mill/wet mill/cooperative owners register their complete facility profile to QBridge, as well as the profiles of their cherry source farms. The data you enter here will:</p>
+      <ul>
+        <li>Be inspected by the <b>Validator</b> team (documents, physical &amp; process, quality) before your mill appears on the <b>Buyer Dashboard</b>;</li>
+        <li>Become the basis for calculating <b>Farmer Welfare score</b> and automatic <b>Origin Story</b>;</li>
+        <li>Become the data source for <b>Company Profile</b> and <b>FOB/Landed Cost Calculator</b> after certain completeness is achieved.</li>
+      </ul>
+      <h4>Creating a new mill vs. editing an existing mill</h4>
+      <p>At the top of the form there is a <b>📂 Your Mills</b> dropdown. Select <i>"-- Create New Mill (Empty Form) --"</i> to register a new mill, or select one of your previously saved mills to continue/edit its data. This dropdown only displays mills created by your own account.</p>
+      <div class="callout tip"><b>Tip</b>Data being typed will be automatically saved as a draft (auto-save) periodically, so if you switch tabs or your connection drops momentarily, entries won't immediately disappear. It is still recommended to press the <b>💾 Save</b> button after completing each tab.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="navigasi-en">
+    <h2>🗂️ 5 Main Tabs &amp; Progress Bar</h2>
+    <p>Form navigation structure and data completeness indicator.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">🗂️</span><span class="s-title">5 tabs structure &amp; progress bar</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>The form is divided into five tabs accessible via buttons at the top of the page:</p>
+      <div class="pill-grid">
+        <span class="pill">🏭 Processor Profile</span><span class="pill">🌱 Farm Profile</span>
+        <span class="pill">📋 Documents</span><span class="pill">🏢 Company Profile</span><span class="pill">☕ Calculator</span>
+      </div>
+      <p>Below the tab buttons, there is a <b>Progress Bar</b> that tracks three things: percentage of data fields filled, number of photos uploaded, and overall progress (%). This progress helps you monitor how complete your profile is before submitting to the Validator.</p>
+      <h4>Requirements to open Tab 4 (Company Profile) and Tab 5 (Calculator)</h4>
+      <div class="kv">
+        <dt>🏢 Company Profile</dt><dd>Opens after Processor Profile ≥ 50%, profile photo has been uploaded, and Farm Profile ≥ 50%.</dd>
+        <dt>☕ Calculator</dt><dd>Opens after Processor Profile 100% <i>and</i> Farm Profile 100%.</dd>
+      </div>
+      <div class="callout note"><b>Why restricted?</b>Company Profile is a summary that will be seen by potential buyers, and the Calculator requires complete data for accurate FOB/landed cost calculations — therefore both only activate after core data is sufficiently filled.</div>
+    </div>
+  </details>
+
+  <div class="tab-block" id="tab-processor-en">
+    <div class="tab-block-head"><span class="tab-num">1</span><h3>🏭 Processor Profile</h3></div>
+    <p class="tab-desc">Registration of your mill's facilities, equipment, HR, and processing SOPs — 11 sections below appear sequentially in one tab.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">📋</span><span class="s-title">1. Processor Identity</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Basic mill identity data: <b>Region</b> (required, determines region filter in Buyer Dashboard), processor/wet mill name, official business entity name, permit/NIB/AHU number, year established, complete address, and GPS coordinates.</p>
+        <div class="callout warn"><b>Required</b>Fields <b>Region</b> and <b>Processor Name</b> are marked required with red line — the form will not save without both.</div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">👤</span><span class="s-title">2. Person in Charge (Biodata)</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Full name, position (Director/Manager/Cooperative Chairman/etc.), skill certifications held (Q Grader/CVA, QP1, QP2, or others), phone number and email of the person in charge.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🏚️</span><span class="s-title">3. Warehouse &amp; Receiving Area Facilities</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Two data groups: <b>Warehouse</b> (total capacity, floor material, ventilation, temperature system, target temperature &amp; RH for green bean) and <b>Receiving Area / Cherry Reception</b> (size, material, capacity, drainage, weighing equipment, and whether the receiving area location is the same as the fermentation location).</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🧪</span><span class="s-title">3.5. Fermentation &amp; Wet Mill Detail Facilities</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Number and capacity of fermentation tanks, tank material, water circulation system, total wet mill capacity per day. If you answer "Yes" to <i>Do you have Drying Beds?</i>, the drying bed detail section (number, type, capacity per bed, height from ground, material, roof/paranet) will automatically open.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">⚙️</span><span class="s-title">4. Processing Equipment</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Equipment cards (Pulper/Depulper and similar machines) — for each piece of equipment, first answer whether your mill has it; if "Yes", details such as type, brand/model, capacity (kg/hour), number of units, and year of purchase will appear to be filled.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📊</span><span class="s-title">4.5. Quality &amp; Traceability Data</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Divided into three sections:</p>
+        <ul>
+          <li><b>Traceability &amp; Lot Management</b> — lot code format and chain of custody flow description (Farm → Collection Point → Wet Mill → Dry Mill → Export).</li>
+          <li><b>Physical Quality Standards</b> — target moisture content, dominant screen size, target defect, density, water activity, and final grade standard.</li>
+          <li><b>Cupping Score History</b> — table of cupping score history per harvest year &amp; process method. Click <b>+ Add Cupping Data</b> to add rows.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">☀️</span><span class="s-title">5. Drying Facilities</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Select <b>Main Drying Type</b> (Floor Drying, Raised Bed, Greenhouse, Mechanical/Rotary Dryer, or combination) — relevant detail sub-sections (floor material, rain cover, turning system for Floor Drying; or rack specifications for Raised Bed, etc.) will appear adapting to your choice, alongside total capacity and number of units/beds data.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📜</span><span class="s-title">6. SOP (Standard Operating Procedure)</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>The longest section — documenting the end-to-end processing workflow in five sequential sub-flows:</p>
+        <ul class="flow">
+          <li><b>A. Cherry Receiving</b> — purchase source, weighing method, payment method, cherry arrival time limit to receiving area, cherry selection.</li>
+          <li><b>B. Processing Protocol</b> — check processing methods implemented by the mill (Wet Hulled, Washed, Honey, Natural, Wine, Experimental, etc.). For each checked method, detailed protocol description columns will automatically appear to be filled.</li>
+          <li><b>C. Drying SOP</b> — target final MC, turning frequency, rain protection, resting/conditioning before hulling.</li>
+          <li><b>D. Dry Mill &amp; Sorting SOP</b> — MC before hulling, sorting sequence, final defect standard, anti cross-contamination protocol.</li>
+          <li><b>E. Packaging &amp; Storage SOP</b> — green bean packaging type, labeling &amp; lot code, warehouse storage method.</li>
+        </ul>
+        <div class="callout tip"><b>Tip</b>Fill sub-section B (processing methods) as detailed as possible — this data is most frequently directly verified by the Physical &amp; Process Validator during field visits.</div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🌾</span><span class="s-title">6.5. Farmer Welfare &amp; Supply Chain Ethics</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>This section becomes the basis for calculating the <b>Farmer Welfare</b> score displayed to buyers. Start by selecting the type of cherry received by the mill (Arabica/Robusta/Both) — the price form will automatically adapt.</p>
+        <ul>
+          <li><b>Price Transparency</b> — published cherry price vs. actual price paid, grade A premium, and how many days before harvest the price is announced. Fill separately for Arabica and/or Robusta according to the selection above.</li>
+          <li><b>THR &amp; Benefits</b> — whether farmer partners receive THR and other benefits (medical, housing, transport, etc.).</li>
+          <li><b>Payment &amp; Contract</b> — average payment speed, payment method, whether through bank account, farmer training frequency, percentage of farmers with written contracts, and whether contracts are digitally stored by QBridge.</li>
+          <li><b>Relationship with Farmers</b> — checklist of statements (advances, support, technical training, financial assistance, women's inclusion programs, etc.) that honestly describe the mill's relationship with its farmer partners.</li>
+        </ul>
+        <div class="callout note"><b>Please note</b>Data in this section will be independently re-verified by the Physical &amp; Process Validator through field observations and farmer interviews — fill accurately as discrepancies can affect verification results.</div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">👷</span><span class="s-title">7. Processor Workforce (by Function)</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Total permanent workers, daily laborers during peak &amp; low season, and whether using third parties (outsource). Also complete the workforce recap table by function/task — click <b>+ Add Function</b> to add rows, fill in number of people, HR classification, payment system, and notes.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📖</span><span class="s-title">11. Origin Story &amp; Geographical Indication</span><span class="s-badge opsional">Optional</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>If the mill has an official Geographical Indication (GI), fill in the GI name, registration number, and blockchain authentication status. Also write a short narrative about the origin of the farm/mill, then choose whether QBridge may create an automatic narrative from verified data or you want to write it yourself. Upload profile photos, harvest process photos, equipment/facility photos, and video profile links (YouTube/Vimeo) in this section.</p>
+        <div class="callout tip"><b>Tip</b>High-quality photos in this section are directly used in the <b>Processor Profile</b> tab on the Buyer Dashboard — so this is your opportunity to "sell" your mill's story to international buyers.</div>
+      </div>
+    </details>
+
+    <div style="margin:6px 0 20px;font-size:13.3px;color:var(--muted);">After all sections above are filled, click the <b>💾 Save Processor Form</b> button at the bottom of the tab to save.</div>
+  </div>
+
+  <div class="tab-block" id="tab-kebun-en">
+    <div class="tab-block-head"><span class="tab-num">2</span><h3>🌱 Farm Profile</h3></div>
+    <p class="tab-desc">Registration of multi-source coffee farms and their production data. One mill can register up to <b>50 source farms</b> at once, each with the same 4-section form.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">📊</span><span class="s-title">How it works: adding multiple farms at once</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Click <b>+ Add 1 Farm</b> to add a new "Source Farm" card — each card is a separate farm unit with its own form (can be deleted with the 🗑️ Delete button on that card). If your mill only sources from one large farmer group, usually one farm card is enough to represent the entire group.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📋</span><span class="s-title">1. Owner / Group Identity</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Select <b>Institutional Form</b> first — the detail form that appears will automatically adapt to your choice:</p>
+        <div class="pill-grid">
+          <span class="pill">Individual Farmer</span><span class="pill">Farmer Group/Gapoktan</span><span class="pill">Producer Cooperative</span>
+          <span class="pill">CV/PT/Company</span><span class="pill">Plasma/Partnership</span><span class="pill">BUMDes/Village Institution</span><span class="pill">Other Organization</span>
+        </div>
+        <ul>
+          <li><b>Individual Farmer</b> — number of farmers, average land ownership status, average land area, farming experience.</li>
+          <li><b>Farmer Group</b> — group name, SK number, management structure, number of members (total &amp; active), plus main member list table (name, NIK, land area, variety, contact).</li>
+          <li><b>Cooperative</b> — name, legal entity, management (chairman/secretary/treasurer/operations manager), number of members, whether it has its own wet mill.</li>
+          <li><b>CV/PT</b> — company name, NPWP, NIB, director, total farm area, own farm/plasma status.</li>
+          <li><b>Plasma/Partnership</b> — core name and plasma group, number of plasma farmers, partnership system (profit sharing/fixed price/etc.).</li>
+          <li><b>BUMDes</b> — BUMDes name, village, village head, number of farmers.</li>
+          <li><b>Other Organization</b> — for NGOs/foundations/communities/associations that oversee farms.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🗺️</span><span class="s-title">2. Location and Main Farm Specifications</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Complete farm address (village, sub-district, district, province) along with other location specifications such as elevation and coordinates.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🌳</span><span class="s-title">3. Farm Characteristics</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Main &amp; additional varieties, number of productive/non-productive trees, tree age range, planting distance, shade level, planting system (monoculture/agroforestry/etc.), fertilization &amp; pesticide practices, and farm certifications (Organic, Fairtrade, Rainforest Alliance, 4C, Bird Friendly, etc. — can select more than one).</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🍒</span><span class="s-title">4. Cherry Production</span><span class="s-badge wajib">Required</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Main harvest season and fly crop (month range), yield per tree, picking method &amp; frequency, number and source of harvest laborers. Also complete the <b>Production History (3 Years)</b> table — must be filled at least for the most recent year, including production quantity, yield per hectare, and influencing factors (e.g., El Nino).</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">🌾</span><span class="s-title">Farmer Partner Data (Aggregate from All Farms)</span><span class="s-badge auto">Automatic</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>This section <b>fills automatically</b> — QBridge sums the number of farmers, total area, and last year production data from all farm cards you input above. You don't need to manually fill anything here; just make sure the data in each farm card is correct.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="tab-block" id="tab-dokumen-en">
+    <div class="tab-block-head"><span class="tab-num">3</span><h3>📋 Documents, Certifications &amp; Export</h3></div>
+    <p class="tab-desc">Legality completeness, certifications, export readiness, and trade finance requirements.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">📎</span><span class="s-title">8. Documents &amp; Certifications</span><span class="s-badge opsional">Optional</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Business entity NPWP, NIB, SIUP/TDP, process certifications (Organic, Fairtrade, Rainforest Alliance, 4C, JAS, EU Organic, ISO 22000, etc.), SKDU status and environmental permits (AMDAL/UKL-UPL), and upload warehouse/mill photos and equipment photos.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📦</span><span class="s-title">9. Export Documents (Export Requirements)</span><span class="s-badge export">Required for Export</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>For each of the four key export documents — <b>FDA</b>, <b>Phytosanitary</b>, <b>SKA/COC (Certificate of Origin)</b>, and <b>COA (Certificate of Analysis)</b> — you will be asked whether you already have them yourself. If not, further options will appear:</p>
+        <ul>
+          <li>For <b>FDA</b>: choose whether to handle it yourself or delegate to QBridge.</li>
+          <li>For <b>Phytosanitary</b>, <b>SKA/COC</b>, and <b>COA</b>: information will appear that <b>QBridge will help</b> process these documents to the relevant agencies (Indonesian Quarantine Agency for Phytosanitary; Industry &amp; Trade Office/IPSKA for SKA/COC).</li>
+        </ul>
+        <div class="callout export"><b>Why important</b>These four documents are legal requirements for exporting coffee from Indonesia and are one of the main focuses of Document Validator inspection.</div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📊</span><span class="s-title">9.4. QBridge Validation Status</span><span class="s-badge readonly">Read-Only</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>This section only displays (cannot be edited) your mill's current verification status. Before any verification results, it will show an explanation of the three QBridge validation process stages:</p>
+        <ul class="flow">
+          <li><b>Stage 1 — Documents:</b> inspection of legality, export documents, certifications, and contracts.</li>
+          <li><b>Stage 2 — Physical &amp; Process:</b> facility, equipment, and processing SOP inspection (by Q Processing validator).</li>
+          <li><b>Stage 3 — Quality:</b> cupping and quality assessment by QGrader/CVA.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">📑</span><span class="s-title">9.5. Export Document &amp; Customs Details</span><span class="s-badge export">Required for Export</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Fill when export transactions have occurred — number, status, and date data for each document:</p>
+        <div class="kv">
+          <dt>🌿 Phytosanitary</dt><dd>Number, status (VALID/PENDING/EXPIRED/NOT YET AVAILABLE), port of issuance, inspection date &amp; validity period, additional declaration.</dd>
+          <dt>📄 ICO Certificate of Origin</dt><dd>Number, status (VERIFIED/PENDING/EXPIRED), issuance date, match with ICO database.</dd>
+          <dt>📋 Export Permit (PEB)</dt><dd>Number, status (ACTIVE/PENDING/EXPIRED), validity period, Customs verification result, last export shipment date.</dd>
+          <dt>🏛️ FDA &amp; US Compliance</dt><dd>FDA facility registration number, default HTS code (e.g., 0901.11.00 for Green Coffee), Hazard Analysis availability, corrective action history, next FSVP re-evaluation date.</dd>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="s-ico">💰</span><span class="s-title">10. Trade Finance &amp; Payment Terms</span><span class="s-badge opsional">Optional</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>Mill's willingness to accept safer payment schemes for buyers: escrow service, installment plan (30% deposit | 40% on shipment | 30% on arrival), letter of credit (LC at sight), and currency hedge. Also fill in FOB price reference ($/lb) and bank partner for LC/trade finance.</p>
+      </div>
+    </details>
+
+    <div style="margin:6px 0 20px;font-size:13.3px;color:var(--muted);">Press the <b>💾 Save All Data</b> button at the bottom of this tab to save all Document Tab entries.</div>
+  </div>
+
+  <div class="tab-block" id="tab-company-en">
+    <div class="tab-block-head"><span class="tab-num">4</span><h3>🏢 Company Profile</h3></div>
+    <p class="tab-desc">Summary display of your mill that will be seen by potential buyers.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">🏢</span><span class="s-title">What appears in Company Profile</span><span class="s-badge readonly">Read-Only</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>This tab automatically assembles a summary of your mill profile from data already entered in Tabs 1–3: <b>Mill Identity</b>, <b>Facility &amp; Processing</b>, <b>Quality</b>, and <b>Documents &amp; Certifications</b> — all displayed as read-only summary cards.</p>
+        <p>If you haven't selected/saved a mill, this tab will display an invitation to create a new mill first in Tab 1. After a mill is selected and minimum completeness requirements are met (see the <a href="#navigasi-en">5 Tabs &amp; Progress</a> section), the <b>🔗 Open Processor Profile Page (Full View)</b> button is available to view the complete profile display on a separate page — this is approximately what buyers will see.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="tab-block" id="tab-kalkulator-en">
+    <div class="tab-block-head"><span class="tab-num">5</span><h3>☕ Calculator</h3></div>
+    <p class="tab-desc">Automatic FOB &amp; Landed Cost calculator.</p>
+
+    <details class="acc">
+      <summary><span class="s-ico">☕</span><span class="s-title">FOB &amp; Landed Cost Calculator</span><span class="chev">▾</span></summary>
+      <div class="acc-body">
+        <p>This tab displays a separate calculator that helps you know the current world market price (converted to Kg and Rupiah, including current dollar exchange rate), and calculates automatic FOB and other export cost components. The calculator only opens after Processor Profile and Farm Profile each reach 100%.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="section-lede" id="simpan-en">
+    <h2>💾 Save, Auto-Save &amp; Backup</h2>
+    <p>Global tools available in all tabs.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💾</span><span class="s-title">Global action bar (available in all tabs)</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <div class="kv">
+        <dt>💾 Export Backup</dt><dd>Downloads all your mill data as a backup file.</dd>
+        <dt>📁 Import Backup</dt><dd>Reloads a previously downloaded backup file — useful for moving data to another device.</dd>
+        <dt>☁️ Sync All to Cloud</dt><dd>Synchronizes all your mills to QBridge cloud storage, so they can be accessed from different devices/browsers as long as you log in with the same account.</dd>
+        <dt>📋 Export Data</dt><dd>Exports mill data summary in a separate format for other purposes.</dd>
+        <dt>🖨️ Print / PDF</dt><dd>Prints or saves the form display as PDF via browser print dialog.</dd>
+      </div>
+      <div class="callout tip"><b>Tip</b>Always run <b>☁️ Sync All to Cloud</b> after saving important changes, especially if you plan to open this form from another device or are worried about losing browser local data.</div>
+    </div>
+  </details>
+
+  <div class="section-lede" id="akun-en">
+    <h2>👤 Account Profile</h2>
+    <p>Your login identity data and company contact.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">👤</span><span class="s-title">Filling Account Profile</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <p>Open via the <b>👤 Account</b> button in the top right corner. This modal displays two sections:</p>
+      <ul>
+        <li><b>Login Data (Read-Only)</b> — name, email, role/position, department, NIP/ID, and join date; auto-filled from the account you use to log in and cannot be changed here.</li>
+        <li><b>Edit Profile</b> — Company Name, Contact Person, Email, Phone/WhatsApp, Region, and Full Address of your company. Fields marked with asterisk (*) are required before saving.</li>
+      </ul>
+      <p>Click <b>💾 Save Profile</b> to save. A unique <b>Processor ID</b> (format <code>QPR-...</code>) will be automatically created upon first save as your permanent processor account identity in the QBridge system.</p>
+    </div>
+  </details>
+
+  <div class="section-lede" id="tips-en">
+    <h2>💡 Tips &amp; Important Notes</h2>
+    <p>Summary for smooth form filling and verification.</p>
+  </div>
+
+  <details class="acc">
+    <summary><span class="s-ico">💡</span><span class="s-title">Summary of form filling tips</span><span class="chev">▾</span></summary>
+    <div class="acc-body">
+      <ul>
+        <li>Complete <b>Tab 1 (Processor Profile)</b> and <b>Tab 2 (Farm Profile)</b> first — both are prerequisites for opening Company Profile and Calculator.</li>
+        <li>Be honest and consistent in filling <b>6.5 Farmer Welfare</b> — this data will be independently re-checked by the Validator through field visits and farmer interviews; discrepancies can lower verification results.</li>
+        <li>Upload photos as soon as possible in <b>11. Origin Story</b> and <b>8. Documents &amp; Certifications</b> — several tab opening requirements depend on uploaded profile photos.</li>
+        <li>To speed up exports, complete <b>Tab 3 (Documents)</b> especially sections 9 and 9.5 before any buyer requests, so when transactions occur you only need to update the status.</li>
+        <li>Use <b>☁️ Sync All to Cloud</b> regularly so your data doesn't disappear if you clear browser cache or switch devices.</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer>This guide is compiled based on the structure &amp; code of <code>processor.html</code> — Q.co Traceability System.</footer>
+</div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const targetLang = this.dataset.target;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      document.querySelectorAll('[data-lang]').forEach(el => { el.classList.remove('active'); });
+      document.querySelector('[data-lang="' + targetLang + '"]').classList.add('active');
+      document.documentElement.lang = targetLang;
+    });
+  });
+
+  function expandAll(lang) {
+    document.querySelectorAll('[data-lang="' + lang + '"] details').forEach(function(d){ d.open = true; });
+  }
+  function collapseAll(lang) {
+    document.querySelectorAll('[data-lang="' + lang + '"] details.acc').forEach(function(d){ d.open = false; });
+  }
+
+  document.querySelectorAll('#toc-id a, #toc-en a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var id = a.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if(!target) return;
+      var next = target.nextElementSibling;
+      if(next && next.tagName === 'DETAILS'){ next.open = true; }
+      target.scrollIntoView({behavior: 'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>
